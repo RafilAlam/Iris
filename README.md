@@ -1,2 +1,2 @@
 # Iris
-A code-first graphics library
+A code-first graphics engine
