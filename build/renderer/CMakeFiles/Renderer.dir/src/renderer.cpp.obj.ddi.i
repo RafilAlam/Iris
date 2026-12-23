@@ -107521,10 +107521,14 @@ struct ShaderProgram {
 
 struct Scene {
     std::vector<Mesh> meshes;
+    std::vector<Texture> textures;
+    std::vector<ShaderProgram> programs;
     void load_model(std::string objpath);
+    void load_texture(std::string texturepath);
+    void load_program(std::string vsourcepath, std::string fsourcepath);
 private:
     void process_node(aiNode* node, const aiScene* scene);
-    void process_mesh(aiMesh* mesh, const aiScene* scene);
+    Mesh process_mesh(aiMesh* mesh, const aiScene* scene);
 };
 
 std::string load_file(std::string filename);
@@ -107536,6 +107540,7 @@ GLFWwindow* create_window(int width, int height, std::string_view title);
 void processInput(GLFWwindow* window);
 
 void render(GLFWwindow* window, Mesh& mesh, Texture& texture, ShaderProgram& program);
+void render(GLFWwindow* window, Scene& scene);
 # 2 "C:/dev/Iris/renderer/src/renderer.cpp" 2
 
 GLFWwindow* create_window(int width, int height, std::string_view title) {
@@ -107580,12 +107585,18 @@ void processInput(GLFWwindow* window) {
 }
 
 void render(GLFWwindow* window, Mesh& mesh, Texture& texture, ShaderProgram& program) {
-    glad_glClear(0x00004000);
-
     glad_glUseProgram(program.handle);
     glad_glBindTexture(0x0DE1, texture.handle);
     glad_glBindVertexArray(mesh.VAO);
     glad_glDrawElements(0x0004, mesh.numIndices, 0x1405, 0);
+}
+
+void render(GLFWwindow* window, Scene& scene) {
+    glad_glClear(0x00004000);
+
+    for (size_t i=0; i<scene.meshes.size(); ++i) {
+        render(window, scene.meshes[i], scene.textures[i], scene.programs[i]);
+    }
 
     glfwPollEvents();
     glfwSwapBuffers(window);

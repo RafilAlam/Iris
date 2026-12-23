@@ -2,27 +2,18 @@
 
 #define SHADER_DIR "C:/dev/Iris/shaders/"
 #define TEXTURE_DIR "C:/dev/Iris/textures/"
+#define MESH_DIR "C:/dev/Iris/meshes/"
+
+GLFWwindow* window = create_window(800, 600, "Demo");
+Scene scene;
 
 int main() {
-    GLFWwindow* window = create_window(800, 600, "Demo");
-
-    Mesh triangle({
-        Vertex{{0.5f, 0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f}},
-        Vertex{{0.5f, -0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 0.0f}},
-        Vertex{{-0.5f, -0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f}},
-        Vertex{{-0.5f, 0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f}}
-    },
-    {
-        0, 1, 3,
-        1, 2, 3
-    });
-
-    Texture texture(TEXTURE_DIR "container.jpg");
+    scene.load_model(MESH_DIR "rectangle.obj");
+    scene.load_texture(TEXTURE_DIR "container.jpg");
+    scene.load_program(SHADER_DIR "vertex.shader", SHADER_DIR "fragment.shader");
     
-    ShaderProgram program(SHADER_DIR "vertex.shader", SHADER_DIR "fragment.shader");
-
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     while (!glfwWindowShouldClose(window)) {
-        render(window, triangle, texture, program);
+        render(window, scene);
     }
 }

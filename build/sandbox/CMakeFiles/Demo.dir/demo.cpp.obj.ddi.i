@@ -107521,10 +107521,14 @@ struct ShaderProgram {
 
 struct Scene {
     std::vector<Mesh> meshes;
+    std::vector<Texture> textures;
+    std::vector<ShaderProgram> programs;
     void load_model(std::string objpath);
+    void load_texture(std::string texturepath);
+    void load_program(std::string vsourcepath, std::string fsourcepath);
 private:
     void process_node(aiNode* node, const aiScene* scene);
-    void process_mesh(aiMesh* mesh, const aiScene* scene);
+    Mesh process_mesh(aiMesh* mesh, const aiScene* scene);
 };
 
 std::string load_file(std::string filename);
@@ -107536,31 +107540,23 @@ GLFWwindow* create_window(int width, int height, std::string_view title);
 void processInput(GLFWwindow* window);
 
 void render(GLFWwindow* window, Mesh& mesh, Texture& texture, ShaderProgram& program);
+void render(GLFWwindow* window, Scene& scene);
 # 2 "C:/dev/Iris/sandbox/demo.cpp" 2
 
 
 
 
+
+GLFWwindow* window = create_window(800, 600, "Demo");
+Scene scene;
+
 int main() {
-    GLFWwindow* window = create_window(800, 600, "Demo");
-
-    Mesh triangle({
-        Vertex{{0.5f, 0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 1.0f}},
-        Vertex{{0.5f, -0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {1.0f, 0.0f}},
-        Vertex{{-0.5f, -0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f}},
-        Vertex{{-0.5f, 0.5f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 1.0f}}
-    },
-    {
-        0, 1, 3,
-        1, 2, 3
-    });
-
-    Texture texture("C:/dev/Iris/textures/" "container.jpg");
-
-    ShaderProgram program("C:/dev/Iris/shaders/" "vertex.shader", "C:/dev/Iris/shaders/" "fragment.shader");
+    scene.load_model("C:/dev/Iris/meshes/" "rectangle.obj");
+    scene.load_texture("C:/dev/Iris/textures/" "container.jpg");
+    scene.load_program("C:/dev/Iris/shaders/" "vertex.shader", "C:/dev/Iris/shaders/" "fragment.shader");
 
     glad_glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     while (!glfwWindowShouldClose(window)) {
-        render(window, triangle, texture, program);
+        render(window, scene);
     }
 }

@@ -107515,10 +107515,14 @@ struct ShaderProgram {
 
 struct Scene {
     std::vector<Mesh> meshes;
+    std::vector<Texture> textures;
+    std::vector<ShaderProgram> programs;
     void load_model(std::string objpath);
+    void load_texture(std::string texturepath);
+    void load_program(std::string vsourcepath, std::string fsourcepath);
 private:
     void process_node(aiNode* node, const aiScene* scene);
-    void process_mesh(aiMesh* mesh, const aiScene* scene);
+    Mesh process_mesh(aiMesh* mesh, const aiScene* scene);
 };
 
 std::string load_file(std::string filename);
@@ -107678,7 +107682,17 @@ std::string load_file(std::string filename) {
     return buffer.str();
 }
 
-void Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
+void Scene::process_node(aiNode* node, const aiScene* scene) {
+    for (size_t i=0; i<node->mNumMeshes; ++i) {
+        aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
+        meshes.push_back(process_mesh(mesh, scene));
+    }
+    for (size_t i=0; i<node->mNumChildren; ++i) {
+        process_node(node->mChildren[i], scene);
+    }
+}
+
+Mesh Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
 
@@ -107703,6 +107717,7 @@ void Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
         } else {
             vertex.TexCoords = glm::vec2(0.0f, 0.0f);
         }
+        vertices.push_back(vertex);
     }
 
     for (size_t i=0; i<mesh->mNumFaces; ++i) {
@@ -107710,16 +107725,8 @@ void Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
         for (size_t j=0; j<face.mNumIndices; ++j)
             indices.push_back(face.mIndices[j]);
     }
-}
 
-void Scene::process_node(aiNode* node, const aiScene* scene) {
-    for (size_t i=0; i<node->mNumMeshes; ++i) {
-        aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
-
-    }
-    for (size_t i=0; i<node->mNumChildren; ++i) {
-        process_node(node->mChildren[i], scene);
-    }
+    return Mesh(vertices, indices);
 }
 
 void Scene::load_model(std::string objpath) {
@@ -107727,9 +107734,9 @@ void Scene::load_model(std::string objpath) {
     const aiScene *scene = import.ReadFile(objpath, aiProcess_Triangulate | aiProcess_FlipUVs);
 
     if(!scene || scene->mFlags & 
-# 153 "C:/dev/Iris/renderer/src/scene.cpp" 3
+# 156 "C:/dev/Iris/renderer/src/scene.cpp" 3
                                 0x1 
-# 153 "C:/dev/Iris/renderer/src/scene.cpp"
+# 156 "C:/dev/Iris/renderer/src/scene.cpp"
                                                           || !scene->mRootNode)
     {
         std::cout << "ERROR::ASSIMP::" << import.GetErrorString() << '\n';
@@ -107737,4 +107744,12 @@ void Scene::load_model(std::string objpath) {
     }
 
     process_node(scene->mRootNode, scene);
+}
+
+void Scene::load_texture(std::string texturepath) {
+    textures.emplace_back(texturepath);
+}
+
+void Scene::load_program(std::string vsourcepath, std::string fsourcepath) {
+    programs.emplace_back(vsourcepath, fsourcepath);
 }

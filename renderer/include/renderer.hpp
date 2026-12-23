@@ -13,3 +13,4 @@ GLFWwindow* create_window(int width, int height, std::string_view title);
 void processInput(GLFWwindow* window);
 
 void render(GLFWwindow* window, Mesh& mesh, Texture& texture, ShaderProgram& program);
+void render(GLFWwindow* window, Scene& scene);

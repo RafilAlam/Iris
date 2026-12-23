@@ -38,10 +38,14 @@ struct ShaderProgram {
 
 struct Scene {
     std::vector<Mesh> meshes;
+    std::vector<Texture> textures;
+    std::vector<ShaderProgram> programs;
     void load_model(std::string objpath);
+    void load_texture(std::string texturepath);
+    void load_program(std::string vsourcepath, std::string fsourcepath);
 private:
     void process_node(aiNode* node, const aiScene* scene);
-    void process_mesh(aiMesh* mesh, const aiScene* scene);
+    Mesh process_mesh(aiMesh* mesh, const aiScene* scene);
 };
 
 std::string load_file(std::string filename);

@@ -102,7 +102,17 @@ std::string load_file(std::string filename) {
     return buffer.str();
 }
 
-void Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
+void Scene::process_node(aiNode* node, const aiScene* scene) {
+    for (size_t i=0; i<node->mNumMeshes; ++i) {
+        aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
+        meshes.push_back(process_mesh(mesh, scene));
+    }
+    for (size_t i=0; i<node->mNumChildren; ++i) {
+        process_node(node->mChildren[i], scene);
+    }
+}
+
+Mesh Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
     std::vector<Vertex> vertices;
     std::vector<unsigned int> indices;
     
@@ -127,6 +137,7 @@ void Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
         } else {
             vertex.TexCoords = glm::vec2(0.0f, 0.0f);
         }
+        vertices.push_back(vertex);
     }
 
     for (size_t i=0; i<mesh->mNumFaces; ++i) {
@@ -134,16 +145,8 @@ void Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
         for (size_t j=0; j<face.mNumIndices; ++j)
             indices.push_back(face.mIndices[j]);
     }
-}
 
-void Scene::process_node(aiNode* node, const aiScene* scene) {
-    for (size_t i=0; i<node->mNumMeshes; ++i) {
-        aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
-        //meshes.push_back(process_mesh(mesh, scene));
-    }
-    for (size_t i=0; i<node->mNumChildren; ++i) {
-        process_node(node->mChildren[i], scene);
-    }
+    return Mesh(vertices, indices);
 }
 
 void Scene::load_model(std::string objpath) {
@@ -157,4 +160,12 @@ void Scene::load_model(std::string objpath) {
     }
 
     process_node(scene->mRootNode, scene);
+}
+
+void Scene::load_texture(std::string texturepath) {
+    textures.emplace_back(texturepath);
+}
+
+void Scene::load_program(std::string vsourcepath, std::string fsourcepath) {
+    programs.emplace_back(vsourcepath, fsourcepath);
 }
