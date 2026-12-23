@@ -169,3 +169,11 @@ void Scene::load_texture(std::string texturepath) {
 void Scene::load_program(std::string vsourcepath, std::string fsourcepath) {
     programs.emplace_back(vsourcepath, fsourcepath);
 }
+
+Camera& Scene::load_camera(Camera cameradata) {
+    return cameras.emplace_back(std::move(cameradata));
+}
+
+Transform& Scene::load_transform(Transform transformdata) {
+    return transforms.emplace_back(std::move(transformdata));
+}

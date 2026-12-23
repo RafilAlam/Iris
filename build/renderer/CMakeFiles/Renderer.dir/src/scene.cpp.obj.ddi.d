@@ -341,6 +341,42 @@ renderer\CMakeFiles\Renderer.dir\src\scene.cpp.obj.ddi: \
  C:/dev/Iris/build/_deps/glm-src/glm/detail/type_half.inl \
  C:/dev/Iris/build/_deps/glm-src/glm/integer.hpp \
  C:/dev/Iris/build/_deps/glm-src/glm/detail/func_integer.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/constants.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/scalar_constants.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/scalar_constants.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/constants.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/detail/type_float.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_relational.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_relational.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float_precision.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double_precision.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/epsilon.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/detail/setup.hpp \
+ C:/dev/Iris/build/_deps/glm-src/glm/gtc/epsilon.inl \
  C:/dev/Iris/build/_deps/assimp-src/include/assimp/Importer.hpp \
  C:/dev/Iris/build/_deps/assimp-src/include/assimp/types.h \
  C:/mingw64/x86_64-w64-mingw32/include/string.h \

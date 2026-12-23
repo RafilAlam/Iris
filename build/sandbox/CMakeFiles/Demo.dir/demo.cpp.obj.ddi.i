@@ -84161,6 +84161,4767 @@ namespace detail
 # 213 "C:/dev/Iris/build/_deps/glm-src/glm/integer.hpp" 2
 # 138 "C:/dev/Iris/build/_deps/glm-src/glm/glm.hpp" 2
 # 8 "C:/dev/Iris/renderer/include/renderer.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp" 1
+# 34 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp"
+       
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp"
+       
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/constants.hpp" 1
+# 13 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/constants.hpp"
+       
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/scalar_constants.hpp" 1
+# 11 "C:/dev/Iris/build/_deps/glm-src/glm/ext/scalar_constants.hpp"
+       
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/detail/setup.hpp" 1
+# 15 "C:/dev/Iris/build/_deps/glm-src/glm/ext/scalar_constants.hpp" 2
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType epsilon();
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType pi();
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType cos_one_over_two();
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/scalar_constants.inl" 1
+
+
+namespace glm
+{
+ template<typename genType>
+ inline constexpr genType epsilon()
+ {
+  static_assert(std::numeric_limits<genType>::is_iec559 || 0, "'epsilon' only accepts floating-point inputs");
+  return std::numeric_limits<genType>::epsilon();
+ }
+
+ template<typename genType>
+ inline constexpr genType pi()
+ {
+  static_assert(std::numeric_limits<genType>::is_iec559 || 0, "'pi' only accepts floating-point inputs");
+  return static_cast<genType>(3.14159265358979323846264338327950288);
+ }
+
+ template<typename genType>
+ inline constexpr genType cos_one_over_two()
+ {
+  return genType(0.877582561890372716130286068203503191);
+ }
+}
+# 41 "C:/dev/Iris/build/_deps/glm-src/glm/ext/scalar_constants.hpp" 2
+# 17 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/constants.hpp" 2
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType zero();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType one();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType two_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType tau();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType root_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType half_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType three_over_two_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType quarter_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType one_over_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType one_over_two_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType two_over_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType four_over_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType two_over_root_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType one_over_root_two();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType root_half_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType root_two_pi();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType root_ln_four();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType e();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType euler();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType root_two();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType root_three();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType root_five();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType ln_two();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType ln_ten();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType ln_ln_two();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType third();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType two_thirds();
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType golden_ratio();
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/constants.inl" 1
+
+
+namespace glm
+{
+ template<typename genType>
+ inline constexpr genType zero()
+ {
+  return genType(0);
+ }
+
+ template<typename genType>
+ inline constexpr genType one()
+ {
+  return genType(1);
+ }
+
+ template<typename genType>
+ inline constexpr genType two_pi()
+ {
+  return genType(6.28318530717958647692528676655900576);
+ }
+
+ template<typename genType>
+ inline constexpr genType tau()
+ {
+  return two_pi<genType>();
+ }
+
+ template<typename genType>
+ inline constexpr genType root_pi()
+ {
+  return genType(1.772453850905516027);
+ }
+
+ template<typename genType>
+ inline constexpr genType half_pi()
+ {
+  return genType(1.57079632679489661923132169163975144);
+ }
+
+ template<typename genType>
+ inline constexpr genType three_over_two_pi()
+ {
+  return genType(4.71238898038468985769396507491925432);
+ }
+
+ template<typename genType>
+ inline constexpr genType quarter_pi()
+ {
+  return genType(0.785398163397448309615660845819875721);
+ }
+
+ template<typename genType>
+ inline constexpr genType one_over_pi()
+ {
+  return genType(0.318309886183790671537767526745028724);
+ }
+
+ template<typename genType>
+ inline constexpr genType one_over_two_pi()
+ {
+  return genType(0.159154943091895335768883763372514362);
+ }
+
+ template<typename genType>
+ inline constexpr genType two_over_pi()
+ {
+  return genType(0.636619772367581343075535053490057448);
+ }
+
+ template<typename genType>
+ inline constexpr genType four_over_pi()
+ {
+  return genType(1.273239544735162686151070106980114898);
+ }
+
+ template<typename genType>
+ inline constexpr genType two_over_root_pi()
+ {
+  return genType(1.12837916709551257389615890312154517);
+ }
+
+ template<typename genType>
+ inline constexpr genType one_over_root_two()
+ {
+  return genType(0.707106781186547524400844362104849039);
+ }
+
+ template<typename genType>
+ inline constexpr genType root_half_pi()
+ {
+  return genType(1.253314137315500251);
+ }
+
+ template<typename genType>
+ inline constexpr genType root_two_pi()
+ {
+  return genType(2.506628274631000502);
+ }
+
+ template<typename genType>
+ inline constexpr genType root_ln_four()
+ {
+  return genType(1.17741002251547469);
+ }
+
+ template<typename genType>
+ inline constexpr genType e()
+ {
+  return genType(2.71828182845904523536);
+ }
+
+ template<typename genType>
+ inline constexpr genType euler()
+ {
+  return genType(0.577215664901532860606);
+ }
+
+ template<typename genType>
+ inline constexpr genType root_two()
+ {
+  return genType(1.41421356237309504880168872420969808);
+ }
+
+ template<typename genType>
+ inline constexpr genType root_three()
+ {
+  return genType(1.73205080756887729352744634150587236);
+ }
+
+ template<typename genType>
+ inline constexpr genType root_five()
+ {
+  return genType(2.23606797749978969640917366873127623);
+ }
+
+ template<typename genType>
+ inline constexpr genType ln_two()
+ {
+  return genType(0.693147180559945309417232121458176568);
+ }
+
+ template<typename genType>
+ inline constexpr genType ln_ten()
+ {
+  return genType(2.30258509299404568401799145468436421);
+ }
+
+ template<typename genType>
+ inline constexpr genType ln_ln_two()
+ {
+  return genType(-0.3665129205816643);
+ }
+
+ template<typename genType>
+ inline constexpr genType third()
+ {
+  return genType(0.3333333333333333333333333333333333333333);
+ }
+
+ template<typename genType>
+ inline constexpr genType two_thirds()
+ {
+  return genType(0.666666666666666666666666666666666666667);
+ }
+
+ template<typename genType>
+ inline constexpr genType golden_ratio()
+ {
+  return genType(1.61803398874989484820458683436563811);
+ }
+
+}
+# 171 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/constants.hpp" 2
+# 18 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.hpp" 1
+# 21 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.hpp"
+       
+
+
+
+
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp" 1
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+       
+# 32 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+namespace glm
+{
+# 49 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+ template<typename T, typename U, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> projectZO(
+  vec<3, T, Q> const& obj, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport);
+# 65 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+ template<typename T, typename U, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> projectNO(
+  vec<3, T, Q> const& obj, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport);
+# 81 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+ template<typename T, typename U, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> project(
+  vec<3, T, Q> const& obj, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport);
+# 97 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+ template<typename T, typename U, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> unProjectZO(
+  vec<3, T, Q> const& win, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport);
+# 113 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+ template<typename T, typename U, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> unProjectNO(
+  vec<3, T, Q> const& win, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport);
+# 129 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+ template<typename T, typename U, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> unProject(
+  vec<3, T, Q> const& win, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport);
+# 142 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp"
+ template<typename T, qualifier Q, typename U>
+ [[nodiscard]] mat<4, 4, T, Q> pickMatrix(
+  vec<2, T, Q> const& center, vec<2, T, Q> const& delta, vec<4, U, Q> const& viewport);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl" 1
+namespace glm
+{
+ template<typename T, typename U, qualifier Q>
+ inline vec<3, T, Q> projectZO(vec<3, T, Q> const& obj, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport)
+ {
+  vec<4, T, Q> tmp = vec<4, T, Q>(obj, static_cast<T>(1));
+  tmp = model * tmp;
+  tmp = proj * tmp;
+
+  tmp /= tmp.w;
+  tmp.x = tmp.x * static_cast<T>(0.5) + static_cast<T>(0.5);
+  tmp.y = tmp.y * static_cast<T>(0.5) + static_cast<T>(0.5);
+
+  tmp[0] = tmp[0] * T(viewport[2]) + T(viewport[0]);
+  tmp[1] = tmp[1] * T(viewport[3]) + T(viewport[1]);
+
+  return vec<3, T, Q>(tmp);
+ }
+
+ template<typename T, typename U, qualifier Q>
+ inline vec<3, T, Q> projectNO(vec<3, T, Q> const& obj, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport)
+ {
+  vec<4, T, Q> tmp = vec<4, T, Q>(obj, static_cast<T>(1));
+  tmp = model * tmp;
+  tmp = proj * tmp;
+
+  tmp /= tmp.w;
+  tmp = tmp * static_cast<T>(0.5) + static_cast<T>(0.5);
+  tmp[0] = tmp[0] * T(viewport[2]) + T(viewport[0]);
+  tmp[1] = tmp[1] * T(viewport[3]) + T(viewport[1]);
+
+  return vec<3, T, Q>(tmp);
+ }
+
+ template<typename T, typename U, qualifier Q>
+ inline vec<3, T, Q> project(vec<3, T, Q> const& obj, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport)
+ {
+
+
+
+   return projectNO(obj, model, proj, viewport);
+
+ }
+
+ template<typename T, typename U, qualifier Q>
+ inline vec<3, T, Q> unProjectZO(vec<3, T, Q> const& win, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport)
+ {
+  mat<4, 4, T, Q> Inverse = inverse(proj * model);
+
+  vec<4, T, Q> tmp = vec<4, T, Q>(win, T(1));
+  tmp.x = (tmp.x - T(viewport[0])) / T(viewport[2]);
+  tmp.y = (tmp.y - T(viewport[1])) / T(viewport[3]);
+  tmp.x = tmp.x * static_cast<T>(2) - static_cast<T>(1);
+  tmp.y = tmp.y * static_cast<T>(2) - static_cast<T>(1);
+
+  vec<4, T, Q> obj = Inverse * tmp;
+  obj /= obj.w;
+
+  return vec<3, T, Q>(obj);
+ }
+
+ template<typename T, typename U, qualifier Q>
+ inline vec<3, T, Q> unProjectNO(vec<3, T, Q> const& win, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport)
+ {
+  mat<4, 4, T, Q> Inverse = inverse(proj * model);
+
+  vec<4, T, Q> tmp = vec<4, T, Q>(win, T(1));
+  tmp.x = (tmp.x - T(viewport[0])) / T(viewport[2]);
+  tmp.y = (tmp.y - T(viewport[1])) / T(viewport[3]);
+  tmp = tmp * static_cast<T>(2) - static_cast<T>(1);
+
+  vec<4, T, Q> obj = Inverse * tmp;
+  obj /= obj.w;
+
+  return vec<3, T, Q>(obj);
+ }
+
+ template<typename T, typename U, qualifier Q>
+ inline vec<3, T, Q> unProject(vec<3, T, Q> const& win, mat<4, 4, T, Q> const& model, mat<4, 4, T, Q> const& proj, vec<4, U, Q> const& viewport)
+ {
+
+
+
+   return unProjectNO(win, model, proj, viewport);
+
+ }
+
+ template<typename T, qualifier Q, typename U>
+ inline mat<4, 4, T, Q> pickMatrix(vec<2, T, Q> const& center, vec<2, T, Q> const& delta, vec<4, U, Q> const& viewport)
+ {
+  
+# 91 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl" 3
+ (void) ((!!(
+# 91 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl"
+ delta.x > static_cast<T>(0) && delta.y > static_cast<T>(0)
+# 91 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl" 3
+ )) || (_assert(
+# 91 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl"
+ "delta.x > static_cast<T>(0) && delta.y > static_cast<T>(0)"
+# 91 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl",91),0))
+# 91 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.inl"
+                                                                   ;
+  mat<4, 4, T, Q> Result(static_cast<T>(1));
+
+  if(!(delta.x > static_cast<T>(0) && delta.y > static_cast<T>(0)))
+   return Result;
+
+  vec<3, T, Q> Temp(
+   (static_cast<T>(viewport[2]) - static_cast<T>(2) * (center.x - static_cast<T>(viewport[0]))) / delta.x,
+   (static_cast<T>(viewport[3]) - static_cast<T>(2) * (center.y - static_cast<T>(viewport[1]))) / delta.y,
+   static_cast<T>(0));
+
+
+  Result = translate(Result, Temp);
+  return scale(Result, vec<3, T, Q>(static_cast<T>(viewport[2]) / delta.x, static_cast<T>(viewport[3]) / delta.y, static_cast<T>(1)));
+ }
+}
+# 150 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_projection.hpp" 2
+# 29 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp" 1
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+       
+# 31 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+namespace glm
+{
+# 42 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> ortho(
+  T left, T right, T bottom, T top);
+
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoLH_ZO(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoLH_NO(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoRH_ZO(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoRH_NO(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoZO(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoNO(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+# 113 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoLH(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+# 124 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> orthoRH(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+# 135 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> ortho(
+  T left, T right, T bottom, T top, T zNear, T zFar);
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumLH_ZO(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumLH_NO(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumRH_ZO(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumRH_NO(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumZO(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumNO(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumLH(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustumRH(
+  T left, T right, T bottom, T top, T near, T far);
+
+
+
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> frustum(
+  T left, T right, T bottom, T top, T near, T far);
+# 224 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveRH_ZO(
+  T fovy, T aspect, T near, T far);
+# 237 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveRH_NO(
+  T fovy, T aspect, T near, T far);
+# 250 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveLH_ZO(
+  T fovy, T aspect, T near, T far);
+# 263 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveLH_NO(
+  T fovy, T aspect, T near, T far);
+# 276 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveZO(
+  T fovy, T aspect, T near, T far);
+# 289 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveNO(
+  T fovy, T aspect, T near, T far);
+# 303 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveRH(
+  T fovy, T aspect, T near, T far);
+# 317 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveLH(
+  T fovy, T aspect, T near, T far);
+# 331 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspective(
+  T fovy, T aspect, T near, T far);
+# 345 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovRH_ZO(
+  T fov, T width, T height, T near, T far);
+# 359 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovRH_NO(
+  T fov, T width, T height, T near, T far);
+# 373 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovLH_ZO(
+  T fov, T width, T height, T near, T far);
+# 387 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovLH_NO(
+  T fov, T width, T height, T near, T far);
+# 401 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovZO(
+  T fov, T width, T height, T near, T far);
+# 415 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovNO(
+  T fov, T width, T height, T near, T far);
+# 430 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovRH(
+  T fov, T width, T height, T near, T far);
+# 445 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFovLH(
+  T fov, T width, T height, T near, T far);
+# 459 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> perspectiveFov(
+  T fov, T width, T height, T near, T far);
+# 471 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> infinitePerspectiveLH_ZO(
+  T fovy, T aspect, T near);
+# 483 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> infinitePerspectiveLH_NO(
+  T fovy, T aspect, T near);
+# 495 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> infinitePerspectiveRH_ZO(
+  T fovy, T aspect, T near);
+# 507 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> infinitePerspectiveRH_NO(
+  T fovy, T aspect, T near);
+# 520 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> infinitePerspectiveLH(
+  T fovy, T aspect, T near);
+# 533 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> infinitePerspectiveRH(
+  T fovy, T aspect, T near);
+# 546 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> infinitePerspective(
+  T fovy, T aspect, T near);
+# 557 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> tweakedInfinitePerspective(
+  T fovy, T aspect, T near);
+# 569 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp"
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> tweakedInfinitePerspective(
+  T fovy, T aspect, T near, T ep);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 1
+namespace glm
+{
+ template<typename T>
+ inline mat<4, 4, T, defaultp> ortho(T left, T right, T bottom, T top)
+ {
+  mat<4, 4, T, defaultp> Result(static_cast<T>(1));
+  Result[0][0] = static_cast<T>(2) / (right - left);
+  Result[1][1] = static_cast<T>(2) / (top - bottom);
+  Result[2][2] = - static_cast<T>(1);
+  Result[3][0] = - (right + left) / (right - left);
+  Result[3][1] = - (top + bottom) / (top - bottom);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoLH_ZO(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+  mat<4, 4, T, defaultp> Result(1);
+  Result[0][0] = static_cast<T>(2) / (right - left);
+  Result[1][1] = static_cast<T>(2) / (top - bottom);
+  Result[2][2] = static_cast<T>(1) / (zFar - zNear);
+  Result[3][0] = - (right + left) / (right - left);
+  Result[3][1] = - (top + bottom) / (top - bottom);
+  Result[3][2] = - zNear / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoLH_NO(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+  mat<4, 4, T, defaultp> Result(1);
+  Result[0][0] = static_cast<T>(2) / (right - left);
+  Result[1][1] = static_cast<T>(2) / (top - bottom);
+  Result[2][2] = static_cast<T>(2) / (zFar - zNear);
+  Result[3][0] = - (right + left) / (right - left);
+  Result[3][1] = - (top + bottom) / (top - bottom);
+  Result[3][2] = - (zFar + zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoRH_ZO(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+  mat<4, 4, T, defaultp> Result(1);
+  Result[0][0] = static_cast<T>(2) / (right - left);
+  Result[1][1] = static_cast<T>(2) / (top - bottom);
+  Result[2][2] = - static_cast<T>(1) / (zFar - zNear);
+  Result[3][0] = - (right + left) / (right - left);
+  Result[3][1] = - (top + bottom) / (top - bottom);
+  Result[3][2] = - zNear / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoRH_NO(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+  mat<4, 4, T, defaultp> Result(1);
+  Result[0][0] = static_cast<T>(2) / (right - left);
+  Result[1][1] = static_cast<T>(2) / (top - bottom);
+  Result[2][2] = - static_cast<T>(2) / (zFar - zNear);
+  Result[3][0] = - (right + left) / (right - left);
+  Result[3][1] = - (top + bottom) / (top - bottom);
+  Result[3][2] = - (zFar + zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoZO(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+
+
+
+   return orthoRH_ZO(left, right, bottom, top, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoNO(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+
+
+
+   return orthoRH_NO(left, right, bottom, top, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoLH(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+
+
+
+   return orthoLH_NO(left, right, bottom, top, zNear, zFar);
+
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> orthoRH(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+
+
+
+   return orthoRH_NO(left, right, bottom, top, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> ortho(T left, T right, T bottom, T top, T zNear, T zFar)
+ {
+
+
+
+
+
+
+
+   return orthoRH_NO(left, right, bottom, top, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumLH_ZO(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+  mat<4, 4, T, defaultp> Result(0);
+  Result[0][0] = (static_cast<T>(2) * nearVal) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * nearVal) / (top - bottom);
+  Result[2][0] = -(right + left) / (right - left);
+  Result[2][1] = -(top + bottom) / (top - bottom);
+  Result[2][2] = farVal / (farVal - nearVal);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = -(farVal * nearVal) / (farVal - nearVal);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumLH_NO(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+  mat<4, 4, T, defaultp> Result(0);
+  Result[0][0] = (static_cast<T>(2) * nearVal) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * nearVal) / (top - bottom);
+  Result[2][0] = -(right + left) / (right - left);
+  Result[2][1] = -(top + bottom) / (top - bottom);
+  Result[2][2] = (farVal + nearVal) / (farVal - nearVal);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = - (static_cast<T>(2) * farVal * nearVal) / (farVal - nearVal);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumRH_ZO(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+  mat<4, 4, T, defaultp> Result(0);
+  Result[0][0] = (static_cast<T>(2) * nearVal) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * nearVal) / (top - bottom);
+  Result[2][0] = (right + left) / (right - left);
+  Result[2][1] = (top + bottom) / (top - bottom);
+  Result[2][2] = farVal / (nearVal - farVal);
+  Result[2][3] = static_cast<T>(-1);
+  Result[3][2] = -(farVal * nearVal) / (farVal - nearVal);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumRH_NO(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+  mat<4, 4, T, defaultp> Result(0);
+  Result[0][0] = (static_cast<T>(2) * nearVal) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * nearVal) / (top - bottom);
+  Result[2][0] = (right + left) / (right - left);
+  Result[2][1] = (top + bottom) / (top - bottom);
+  Result[2][2] = - (farVal + nearVal) / (farVal - nearVal);
+  Result[2][3] = static_cast<T>(-1);
+  Result[3][2] = - (static_cast<T>(2) * farVal * nearVal) / (farVal - nearVal);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumZO(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+
+
+
+   return frustumRH_ZO(left, right, bottom, top, nearVal, farVal);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumNO(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+
+
+
+   return frustumRH_NO(left, right, bottom, top, nearVal, farVal);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumLH(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+
+
+
+   return frustumLH_NO(left, right, bottom, top, nearVal, farVal);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustumRH(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+
+
+
+   return frustumRH_NO(left, right, bottom, top, nearVal, farVal);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> frustum(T left, T right, T bottom, T top, T nearVal, T farVal)
+ {
+
+
+
+
+
+
+
+   return frustumRH_NO(left, right, bottom, top, nearVal, farVal);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveRH_ZO(T fovy, T aspect, T zNear, T zFar)
+ {
+  
+# 235 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 235 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)
+# 235 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 235 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)"
+# 235 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",235),0))
+# 235 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                                                            ;
+
+  T const tanHalfFovy = tan(fovy / static_cast<T>(2));
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = static_cast<T>(1) / (aspect * tanHalfFovy);
+  Result[1][1] = static_cast<T>(1) / (tanHalfFovy);
+  Result[2][2] = zFar / (zNear - zFar);
+  Result[2][3] = - static_cast<T>(1);
+  Result[3][2] = -(zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveRH_NO(T fovy, T aspect, T zNear, T zFar)
+ {
+  
+# 251 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 251 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)
+# 251 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 251 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)"
+# 251 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",251),0))
+# 251 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                                                            ;
+
+  T const tanHalfFovy = tan(fovy / static_cast<T>(2));
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = static_cast<T>(1) / (aspect * tanHalfFovy);
+  Result[1][1] = static_cast<T>(1) / (tanHalfFovy);
+  Result[2][2] = - (zFar + zNear) / (zFar - zNear);
+  Result[2][3] = - static_cast<T>(1);
+  Result[3][2] = - (static_cast<T>(2) * zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveLH_ZO(T fovy, T aspect, T zNear, T zFar)
+ {
+  
+# 267 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 267 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)
+# 267 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 267 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)"
+# 267 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",267),0))
+# 267 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                                                            ;
+
+  T const tanHalfFovy = tan(fovy / static_cast<T>(2));
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = static_cast<T>(1) / (aspect * tanHalfFovy);
+  Result[1][1] = static_cast<T>(1) / (tanHalfFovy);
+  Result[2][2] = zFar / (zFar - zNear);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = -(zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveLH_NO(T fovy, T aspect, T zNear, T zFar)
+ {
+  
+# 283 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 283 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)
+# 283 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 283 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "abs(aspect - std::numeric_limits<T>::epsilon()) > static_cast<T>(0)"
+# 283 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",283),0))
+# 283 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                                                            ;
+
+  T const tanHalfFovy = tan(fovy / static_cast<T>(2));
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = static_cast<T>(1) / (aspect * tanHalfFovy);
+  Result[1][1] = static_cast<T>(1) / (tanHalfFovy);
+  Result[2][2] = (zFar + zNear) / (zFar - zNear);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = - (static_cast<T>(2) * zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveZO(T fovy, T aspect, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveRH_ZO(fovy, aspect, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveNO(T fovy, T aspect, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveRH_NO(fovy, aspect, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveLH(T fovy, T aspect, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveLH_NO(fovy, aspect, zNear, zFar);
+
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveRH(T fovy, T aspect, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveRH_NO(fovy, aspect, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspective(T fovy, T aspect, T zNear, T zFar)
+ {
+
+
+
+
+
+
+
+   return perspectiveRH_NO(fovy, aspect, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovRH_ZO(T fov, T width, T height, T zNear, T zFar)
+ {
+  
+# 354 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 354 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ width > static_cast<T>(0)
+# 354 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 354 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "width > static_cast<T>(0)"
+# 354 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",354),0))
+# 354 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                  ;
+  
+# 355 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 355 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ height > static_cast<T>(0)
+# 355 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 355 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "height > static_cast<T>(0)"
+# 355 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",355),0))
+# 355 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                   ;
+  
+# 356 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 356 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ fov > static_cast<T>(0)
+# 356 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 356 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "fov > static_cast<T>(0)"
+# 356 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",356),0))
+# 356 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                ;
+
+  T const rad = fov;
+  T const h = glm::cos(static_cast<T>(0.5) * rad) / glm::sin(static_cast<T>(0.5) * rad);
+  T const w = h * height / width;
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = w;
+  Result[1][1] = h;
+  Result[2][2] = zFar / (zNear - zFar);
+  Result[2][3] = - static_cast<T>(1);
+  Result[3][2] = -(zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovRH_NO(T fov, T width, T height, T zNear, T zFar)
+ {
+  
+# 374 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 374 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ width > static_cast<T>(0)
+# 374 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 374 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "width > static_cast<T>(0)"
+# 374 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",374),0))
+# 374 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                  ;
+  
+# 375 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 375 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ height > static_cast<T>(0)
+# 375 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 375 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "height > static_cast<T>(0)"
+# 375 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",375),0))
+# 375 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                   ;
+  
+# 376 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 376 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ fov > static_cast<T>(0)
+# 376 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 376 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "fov > static_cast<T>(0)"
+# 376 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",376),0))
+# 376 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                ;
+
+  T const rad = fov;
+  T const h = glm::cos(static_cast<T>(0.5) * rad) / glm::sin(static_cast<T>(0.5) * rad);
+  T const w = h * height / width;
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = w;
+  Result[1][1] = h;
+  Result[2][2] = - (zFar + zNear) / (zFar - zNear);
+  Result[2][3] = - static_cast<T>(1);
+  Result[3][2] = - (static_cast<T>(2) * zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovLH_ZO(T fov, T width, T height, T zNear, T zFar)
+ {
+  
+# 394 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 394 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ width > static_cast<T>(0)
+# 394 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 394 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "width > static_cast<T>(0)"
+# 394 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",394),0))
+# 394 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                  ;
+  
+# 395 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 395 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ height > static_cast<T>(0)
+# 395 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 395 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "height > static_cast<T>(0)"
+# 395 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",395),0))
+# 395 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                   ;
+  
+# 396 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 396 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ fov > static_cast<T>(0)
+# 396 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 396 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "fov > static_cast<T>(0)"
+# 396 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",396),0))
+# 396 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                ;
+
+  T const rad = fov;
+  T const h = glm::cos(static_cast<T>(0.5) * rad) / glm::sin(static_cast<T>(0.5) * rad);
+  T const w = h * height / width;
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = w;
+  Result[1][1] = h;
+  Result[2][2] = zFar / (zFar - zNear);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = -(zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovLH_NO(T fov, T width, T height, T zNear, T zFar)
+ {
+  
+# 414 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 414 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ width > static_cast<T>(0)
+# 414 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 414 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "width > static_cast<T>(0)"
+# 414 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",414),0))
+# 414 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                  ;
+  
+# 415 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 415 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ height > static_cast<T>(0)
+# 415 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 415 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "height > static_cast<T>(0)"
+# 415 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",415),0))
+# 415 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                   ;
+  
+# 416 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ (void) ((!!(
+# 416 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ fov > static_cast<T>(0)
+# 416 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ )) || (_assert(
+# 416 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+ "fov > static_cast<T>(0)"
+# 416 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl",416),0))
+# 416 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.inl"
+                                ;
+
+  T const rad = fov;
+  T const h = glm::cos(static_cast<T>(0.5) * rad) / glm::sin(static_cast<T>(0.5) * rad);
+  T const w = h * height / width;
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = w;
+  Result[1][1] = h;
+  Result[2][2] = (zFar + zNear) / (zFar - zNear);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = - (static_cast<T>(2) * zFar * zNear) / (zFar - zNear);
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovZO(T fov, T width, T height, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveFovRH_ZO(fov, width, height, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovNO(T fov, T width, T height, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveFovRH_NO(fov, width, height, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovLH(T fov, T width, T height, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveFovLH_NO(fov, width, height, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFovRH(T fov, T width, T height, T zNear, T zFar)
+ {
+
+
+
+   return perspectiveFovRH_NO(fov, width, height, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> perspectiveFov(T fov, T width, T height, T zNear, T zFar)
+ {
+
+
+
+
+
+
+
+   return perspectiveFovRH_NO(fov, width, height, zNear, zFar);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> infinitePerspectiveRH_NO(T fovy, T aspect, T zNear)
+ {
+  T const range = tan(fovy / static_cast<T>(2)) * zNear;
+  T const left = -range * aspect;
+  T const right = range * aspect;
+  T const bottom = -range;
+  T const top = range;
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = (static_cast<T>(2) * zNear) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * zNear) / (top - bottom);
+  Result[2][2] = - static_cast<T>(1);
+  Result[2][3] = - static_cast<T>(1);
+  Result[3][2] = - static_cast<T>(2) * zNear;
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> infinitePerspectiveRH_ZO(T fovy, T aspect, T zNear)
+ {
+  T const range = tan(fovy / static_cast<T>(2)) * zNear;
+  T const left = -range * aspect;
+  T const right = range * aspect;
+  T const bottom = -range;
+  T const top = range;
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = (static_cast<T>(2) * zNear) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * zNear) / (top - bottom);
+  Result[2][2] = - static_cast<T>(1);
+  Result[2][3] = - static_cast<T>(1);
+  Result[3][2] = - zNear;
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> infinitePerspectiveLH_NO(T fovy, T aspect, T zNear)
+ {
+  T const range = tan(fovy / static_cast<T>(2)) * zNear;
+  T const left = -range * aspect;
+  T const right = range * aspect;
+  T const bottom = -range;
+  T const top = range;
+
+  mat<4, 4, T, defaultp> Result(T(0));
+  Result[0][0] = (static_cast<T>(2) * zNear) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * zNear) / (top - bottom);
+  Result[2][2] = static_cast<T>(1);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = - static_cast<T>(2) * zNear;
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> infinitePerspectiveLH_ZO(T fovy, T aspect, T zNear)
+ {
+  T const range = tan(fovy / static_cast<T>(2)) * zNear;
+  T const left = -range * aspect;
+  T const right = range * aspect;
+  T const bottom = -range;
+  T const top = range;
+
+  mat<4, 4, T, defaultp> Result(T(0));
+  Result[0][0] = (static_cast<T>(2) * zNear) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * zNear) / (top - bottom);
+  Result[2][2] = static_cast<T>(1);
+  Result[2][3] = static_cast<T>(1);
+  Result[3][2] = - zNear;
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> infinitePerspectiveRH(T fovy, T aspect, T zNear)
+ {
+
+
+
+   return infinitePerspectiveRH_NO(fovy, aspect, zNear);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> infinitePerspectiveLH(T fovy, T aspect, T zNear)
+ {
+
+
+
+   return infinitePerspectiveLH_NO(fovy, aspect, zNear);
+
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> infinitePerspective(T fovy, T aspect, T zNear)
+ {
+
+
+
+
+
+
+
+   return infinitePerspectiveRH_NO(fovy, aspect, zNear);
+
+ }
+
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> tweakedInfinitePerspective(T fovy, T aspect, T zNear, T ep)
+ {
+  T const range = tan(fovy / static_cast<T>(2)) * zNear;
+  T const left = -range * aspect;
+  T const right = range * aspect;
+  T const bottom = -range;
+  T const top = range;
+
+  mat<4, 4, T, defaultp> Result(static_cast<T>(0));
+  Result[0][0] = (static_cast<T>(2) * zNear) / (right - left);
+  Result[1][1] = (static_cast<T>(2) * zNear) / (top - bottom);
+  Result[2][2] = ep - static_cast<T>(1);
+  Result[2][3] = static_cast<T>(-1);
+  Result[3][2] = (ep - static_cast<T>(2)) * zNear;
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> tweakedInfinitePerspective(T fovy, T aspect, T zNear)
+ {
+  return tweakedInfinitePerspective(fovy, aspect, zNear, epsilon<T>());
+ }
+}
+# 577 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_clip_space.hpp" 2
+# 30 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp" 1
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+       
+# 32 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+namespace glm
+{
+
+
+
+
+ template<typename genType>
+ [[nodiscard]] constexpr genType identity();
+# 63 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr mat<4, 4, T, Q> translate(
+  mat<4, 4, T, Q> const& m, vec<3, T, Q> const& v);
+# 79 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] mat<4, 4, T, Q> rotate(
+  mat<4, 4, T, Q> const& m, T angle, vec<3, T, Q> const& axis);
+# 94 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] mat<4, 4, T, Q> scale(
+  mat<4, 4, T, Q> const& m, vec<3, T, Q> const& v);
+# 121 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+    template <typename T, qualifier Q>
+    inline mat<4, 4, T, Q> shear(
+        mat<4, 4, T, Q> const &m, vec<3, T, Q> const& p, vec<2, T, Q> const &l_x, vec<2, T, Q> const &l_y, vec<2, T, Q> const &l_z);
+# 135 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] mat<4, 4, T, Q> lookAtRH(
+  vec<3, T, Q> const& eye, vec<3, T, Q> const& center, vec<3, T, Q> const& up);
+# 149 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] mat<4, 4, T, Q> lookAtLH(
+  vec<3, T, Q> const& eye, vec<3, T, Q> const& center, vec<3, T, Q> const& up);
+# 164 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] mat<4, 4, T, Q> lookAt(
+  vec<3, T, Q> const& eye, vec<3, T, Q> const& center, vec<3, T, Q> const& up);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.inl" 1
+namespace glm
+{
+ template<typename genType>
+ inline constexpr genType identity()
+ {
+  return detail::init_gentype<genType, detail::genTypeTrait<genType>::GENTYPE>::identity();
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr mat<4, 4, T, Q> translate(mat<4, 4, T, Q> const& m, vec<3, T, Q> const& v)
+ {
+  mat<4, 4, T, Q> Result(m);
+  Result[3] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2] + m[3];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> rotate(mat<4, 4, T, Q> const& m, T angle, vec<3, T, Q> const& v)
+ {
+  T const a = angle;
+  T const c = cos(a);
+  T const s = sin(a);
+
+  vec<3, T, Q> axis(normalize(v));
+  vec<3, T, Q> temp((T(1) - c) * axis);
+
+  mat<4, 4, T, Q> Rotate;
+  Rotate[0][0] = c + temp[0] * axis[0];
+  Rotate[0][1] = temp[0] * axis[1] + s * axis[2];
+  Rotate[0][2] = temp[0] * axis[2] - s * axis[1];
+
+  Rotate[1][0] = temp[1] * axis[0] - s * axis[2];
+  Rotate[1][1] = c + temp[1] * axis[1];
+  Rotate[1][2] = temp[1] * axis[2] + s * axis[0];
+
+  Rotate[2][0] = temp[2] * axis[0] + s * axis[1];
+  Rotate[2][1] = temp[2] * axis[1] - s * axis[0];
+  Rotate[2][2] = c + temp[2] * axis[2];
+
+  mat<4, 4, T, Q> Result;
+  Result[0] = m[0] * Rotate[0][0] + m[1] * Rotate[0][1] + m[2] * Rotate[0][2];
+  Result[1] = m[0] * Rotate[1][0] + m[1] * Rotate[1][1] + m[2] * Rotate[1][2];
+  Result[2] = m[0] * Rotate[2][0] + m[1] * Rotate[2][1] + m[2] * Rotate[2][2];
+  Result[3] = m[3];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> rotate_slow(mat<4, 4, T, Q> const& m, T angle, vec<3, T, Q> const& v)
+ {
+  T const a = angle;
+  T const c = cos(a);
+  T const s = sin(a);
+  mat<4, 4, T, Q> Result;
+
+  vec<3, T, Q> axis = normalize(v);
+
+  Result[0][0] = c + (static_cast<T>(1) - c) * axis.x * axis.x;
+  Result[0][1] = (static_cast<T>(1) - c) * axis.x * axis.y + s * axis.z;
+  Result[0][2] = (static_cast<T>(1) - c) * axis.x * axis.z - s * axis.y;
+  Result[0][3] = static_cast<T>(0);
+
+  Result[1][0] = (static_cast<T>(1) - c) * axis.y * axis.x - s * axis.z;
+  Result[1][1] = c + (static_cast<T>(1) - c) * axis.y * axis.y;
+  Result[1][2] = (static_cast<T>(1) - c) * axis.y * axis.z + s * axis.x;
+  Result[1][3] = static_cast<T>(0);
+
+  Result[2][0] = (static_cast<T>(1) - c) * axis.z * axis.x + s * axis.y;
+  Result[2][1] = (static_cast<T>(1) - c) * axis.z * axis.y - s * axis.x;
+  Result[2][2] = c + (static_cast<T>(1) - c) * axis.z * axis.z;
+  Result[2][3] = static_cast<T>(0);
+
+  Result[3] = vec<4, T, Q>(0, 0, 0, 1);
+  return m * Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> scale(mat<4, 4, T, Q> const& m, vec<3, T, Q> const& v)
+ {
+  mat<4, 4, T, Q> Result;
+  Result[0] = m[0] * v[0];
+  Result[1] = m[1] * v[1];
+  Result[2] = m[2] * v[2];
+  Result[3] = m[3];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> scale_slow(mat<4, 4, T, Q> const& m, vec<3, T, Q> const& v)
+ {
+  mat<4, 4, T, Q> Result(T(1));
+  Result[0][0] = v.x;
+  Result[1][1] = v.y;
+  Result[2][2] = v.z;
+  return m * Result;
+ }
+
+    template <typename T, qualifier Q>
+    inline mat<4, 4, T, Q> shear(mat<4, 4, T, Q> const &m, vec<3, T, Q> const& p, vec<2, T, Q> const &l_x, vec<2, T, Q> const &l_y, vec<2, T, Q> const &l_z)
+    {
+        T const lambda_xy = l_x[0];
+        T const lambda_xz = l_x[1];
+        T const lambda_yx = l_y[0];
+        T const lambda_yz = l_y[1];
+        T const lambda_zx = l_z[0];
+        T const lambda_zy = l_z[1];
+
+        vec<3, T, Q> point_lambda = vec<3, T, Q>(
+            (lambda_xy + lambda_xz), (lambda_yx + lambda_yz), (lambda_zx + lambda_zy)
+        );
+
+        mat<4, 4, T, Q> Shear = mat<4, 4, T, Q>(
+            1 , lambda_yx , lambda_zx , 0,
+            lambda_xy , 1 , lambda_zy , 0,
+            lambda_xz , lambda_yz , 1 , 0,
+            -point_lambda[0] * p[0], -point_lambda[1] * p[1], -point_lambda[2] * p[2], 1
+        );
+
+        mat<4, 4, T, Q> Result;
+  Result[0] = m[0] * Shear[0][0] + m[1] * Shear[0][1] + m[2] * Shear[0][2] + m[3] * Shear[0][3];
+  Result[1] = m[0] * Shear[1][0] + m[1] * Shear[1][1] + m[2] * Shear[1][2] + m[3] * Shear[1][3];
+  Result[2] = m[0] * Shear[2][0] + m[1] * Shear[2][1] + m[2] * Shear[2][2] + m[3] * Shear[2][3];
+  Result[3] = m[0] * Shear[3][0] + m[1] * Shear[3][1] + m[2] * Shear[3][2] + m[3] * Shear[3][3];
+        return Result;
+    }
+
+    template <typename T, qualifier Q>
+    inline mat<4, 4, T, Q> shear_slow(mat<4, 4, T, Q> const &m, vec<3, T, Q> const& p, vec<2, T, Q> const &l_x, vec<2, T, Q> const &l_y, vec<2, T, Q> const &l_z)
+    {
+        T const lambda_xy = static_cast<T>(l_x[0]);
+        T const lambda_xz = static_cast<T>(l_x[1]);
+        T const lambda_yx = static_cast<T>(l_y[0]);
+        T const lambda_yz = static_cast<T>(l_y[1]);
+        T const lambda_zx = static_cast<T>(l_z[0]);
+        T const lambda_zy = static_cast<T>(l_z[1]);
+
+        vec<3, T, Q> point_lambda = vec<3, T, Q>(
+            static_cast<T>(lambda_xy + lambda_xz),
+            static_cast<T>(lambda_yx + lambda_yz),
+            static_cast<T>(lambda_zx + lambda_zy)
+        );
+
+        mat<4, 4, T, Q> Shear = mat<4, 4, T, Q>(
+            1 , lambda_yx , lambda_zx , 0,
+            lambda_xy , 1 , lambda_zy , 0,
+            lambda_xz , lambda_yz , 1 , 0,
+            -point_lambda[0] * p[0], -point_lambda[1] * p[1], -point_lambda[2] * p[2], 1
+        );
+        return m * Shear;
+    }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> lookAtRH(vec<3, T, Q> const& eye, vec<3, T, Q> const& center, vec<3, T, Q> const& up)
+ {
+  vec<3, T, Q> const f(normalize(center - eye));
+  vec<3, T, Q> const s(normalize(cross(f, up)));
+  vec<3, T, Q> const u(cross(s, f));
+
+  mat<4, 4, T, Q> Result(1);
+  Result[0][0] = s.x;
+  Result[1][0] = s.y;
+  Result[2][0] = s.z;
+  Result[0][1] = u.x;
+  Result[1][1] = u.y;
+  Result[2][1] = u.z;
+  Result[0][2] =-f.x;
+  Result[1][2] =-f.y;
+  Result[2][2] =-f.z;
+  Result[3][0] =-dot(s, eye);
+  Result[3][1] =-dot(u, eye);
+  Result[3][2] = dot(f, eye);
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> lookAtLH(vec<3, T, Q> const& eye, vec<3, T, Q> const& center, vec<3, T, Q> const& up)
+ {
+  vec<3, T, Q> const f(normalize(center - eye));
+  vec<3, T, Q> const s(normalize(cross(up, f)));
+  vec<3, T, Q> const u(cross(f, s));
+
+  mat<4, 4, T, Q> Result(1);
+  Result[0][0] = s.x;
+  Result[1][0] = s.y;
+  Result[2][0] = s.z;
+  Result[0][1] = u.x;
+  Result[1][1] = u.y;
+  Result[2][1] = u.z;
+  Result[0][2] = f.x;
+  Result[1][2] = f.y;
+  Result[2][2] = f.z;
+  Result[3][0] = -dot(s, eye);
+  Result[3][1] = -dot(u, eye);
+  Result[3][2] = -dot(f, eye);
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> lookAt(vec<3, T, Q> const& eye, vec<3, T, Q> const& center, vec<3, T, Q> const& up)
+ {
+
+
+
+            return lookAtRH(eye, center, up);
+
+ }
+}
+# 172 "C:/dev/Iris/build/_deps/glm-src/glm/ext/matrix_transform.hpp" 2
+# 31 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.hpp" 2
+
+
+
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.inl" 1
+# 37 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/matrix_transform.hpp" 2
+# 19 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.hpp" 1
+# 18 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.hpp"
+       
+# 27 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.hpp"
+namespace glm
+{
+# 38 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.hpp"
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T epsilon);
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, T, Q> const& epsilon);
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T epsilon);
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, T, Q> const& epsilon);
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, int ULPs);
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, int, Q> const& ULPs);
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, int ULPs);
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, int, Q> const& ULPs);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.inl" 1
+
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_float.hpp" 1
+       
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/detail/setup.hpp" 1
+# 4 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_float.hpp" 2
+
+
+
+
+
+
+namespace glm{
+namespace detail
+{
+ template <typename T>
+ union float_t
+ {};
+
+
+ template <>
+ union float_t<float>
+ {
+  typedef int int_type;
+  typedef float float_type;
+
+  constexpr float_t(float_type Num = 0.0f) : f(Num) {}
+
+  constexpr float_t& operator=(float_t const& x)
+  {
+   f = x.f;
+   return *this;
+  }
+
+
+  constexpr bool negative() const { return i < 0; }
+  constexpr int_type mantissa() const { return i & ((1 << 23) - 1); }
+  constexpr int_type exponent() const { return (i >> 23) & ((1 << 8) - 1); }
+
+  int_type i;
+  float_type f;
+ };
+
+ template <>
+ union float_t<double>
+ {
+  typedef detail::int64 int_type;
+  typedef double float_type;
+
+  constexpr float_t(float_type Num = static_cast<float_type>(0)) : f(Num) {}
+
+  constexpr float_t& operator=(float_t const& x)
+  {
+   f = x.f;
+   return *this;
+  }
+
+
+  constexpr bool negative() const { return i < 0; }
+  constexpr int_type mantissa() const { return i & ((int_type(1) << 52) - 1); }
+  constexpr int_type exponent() const { return (i >> 52) & ((int_type(1) << 11) - 1); }
+
+  int_type i;
+  float_type f;
+ };
+}
+}
+# 5 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.inl" 2
+
+namespace glm
+{
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T Epsilon)
+ {
+  return equal(x, y, vec<L, T, Q>(Epsilon));
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, T, Q> const& Epsilon)
+ {
+  return lessThanEqual(abs(x - y), Epsilon);
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T Epsilon)
+ {
+  return notEqual(x, y, vec<L, T, Q>(Epsilon));
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, T, Q> const& Epsilon)
+ {
+  return greaterThan(abs(x - y), Epsilon);
+ }
+
+
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, int MaxULPs)
+ {
+  return equal(x, y, vec<L, int, Q>(MaxULPs));
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> equal(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, int, Q> const& MaxULPs)
+ {
+  vec<L, bool, Q> Result(false);
+  for(length_t i = 0; i < L; ++i)
+  {
+   detail::float_t<T> const a(x[i]);
+   detail::float_t<T> const b(y[i]);
+
+
+   if(a.negative() != b.negative())
+   {
+
+    Result[i] = a.mantissa() == b.mantissa() && a.exponent() == b.exponent();
+   }
+   else
+   {
+
+    typename detail::float_t<T>::int_type const DiffULPs = abs(a.i - b.i);
+    Result[i] = DiffULPs <= MaxULPs[i];
+   }
+  }
+  return Result;
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, int MaxULPs)
+ {
+  return notEqual(x, y, vec<L, int, Q>(MaxULPs));
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline constexpr vec<L, bool, Q> notEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, int, Q> const& MaxULPs)
+ {
+  return not_(equal(x, y, MaxULPs));
+ }
+}
+# 108 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_relational.hpp" 2
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp" 1
+# 21 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+       
+
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.hpp" 1
+# 15 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.hpp"
+       
+# 26 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.hpp"
+namespace glm
+{
+# 37 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] T length(qua<T, Q> const& q);
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> normalize(qua<T, Q> const& q);
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr T dot(qua<T, Q> const& x, qua<T, Q> const& y);
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> cross(qua<T, Q> const& q1, qua<T, Q> const& q2);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.inl" 1
+namespace glm
+{
+ template<typename T, qualifier Q>
+ inline constexpr T dot(qua<T, Q> const& x, qua<T, Q> const& y)
+ {
+  static_assert(std::numeric_limits<T>::is_iec559 || 0, "'dot' accepts only floating-point inputs");
+  return detail::compute_dot<qua<T, Q>, T, detail::is_aligned<Q>::value>::call(x, y);
+ }
+
+ template<typename T, qualifier Q>
+ inline T length(qua<T, Q> const& q)
+ {
+  return glm::sqrt(dot(q, q));
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> normalize(qua<T, Q> const& q)
+ {
+  T len = length(q);
+  if(len <= static_cast<T>(0))
+   return qua<T, Q>::wxyz(static_cast<T>(1), static_cast<T>(0), static_cast<T>(0), static_cast<T>(0));
+  T oneOverLen = static_cast<T>(1) / len;
+  return qua<T, Q>::wxyz(q.w * oneOverLen, q.x * oneOverLen, q.y * oneOverLen, q.z * oneOverLen);
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> cross(qua<T, Q> const& q1, qua<T, Q> const& q2)
+ {
+  return qua<T, Q>::wxyz(
+   q1.w * q2.w - q1.x * q2.x - q1.y * q2.y - q1.z * q2.z,
+   q1.w * q2.x + q1.x * q2.w + q1.y * q2.z - q1.z * q2.y,
+   q1.w * q2.y + q1.y * q2.w + q1.z * q2.x - q1.x * q2.z,
+   q1.w * q2.z + q1.z * q2.w + q1.x * q2.y - q1.y * q2.x);
+ }
+}
+# 71 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_geometric.hpp" 2
+# 26 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp" 2
+# 35 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+namespace glm
+{
+# 52 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> mix(qua<T, Q> const& x, qua<T, Q> const& y, T a);
+# 64 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> lerp(qua<T, Q> const& x, qua<T, Q> const& y, T a);
+# 76 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> slerp(qua<T, Q> const& x, qua<T, Q> const& y, T a);
+# 91 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+    template<typename T, typename S, qualifier Q>
+    [[nodiscard]] qua<T, Q> slerp(qua<T, Q> const& x, qua<T, Q> const& y, T a, S k);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> conjugate(qua<T, Q> const& q);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> inverse(qua<T, Q> const& q);
+# 118 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<4, bool, Q> isnan(qua<T, Q> const& x);
+# 129 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<4, bool, Q> isinf(qua<T, Q> const& x);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl" 1
+namespace glm
+{
+ template<typename T, qualifier Q>
+ inline qua<T, Q> mix(qua<T, Q> const& x, qua<T, Q> const& y, T a)
+ {
+  static_assert(std::numeric_limits<T>::is_iec559 || 0, "'mix' only accept floating-point inputs");
+
+  T const cosTheta = dot(x, y);
+
+
+  if(cosTheta > static_cast<T>(1) - epsilon<T>())
+  {
+
+   return qua<T, Q>::wxyz(
+    mix(x.w, y.w, a),
+    mix(x.x, y.x, a),
+    mix(x.y, y.y, a),
+    mix(x.z, y.z, a));
+  }
+  else
+  {
+
+   T angle = acos(cosTheta);
+   return (sin((static_cast<T>(1) - a) * angle) * x + sin(a * angle) * y) / sin(angle);
+  }
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> lerp(qua<T, Q> const& x, qua<T, Q> const& y, T a)
+ {
+  static_assert(std::numeric_limits<T>::is_iec559 || 0, "'lerp' only accept floating-point inputs");
+
+
+  
+# 34 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl" 3
+ (void) ((!!(
+# 34 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl"
+ a >= static_cast<T>(0)
+# 34 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl" 3
+ )) || (_assert(
+# 34 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl"
+ "a >= static_cast<T>(0)"
+# 34 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl",34),0))
+# 34 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl"
+                               ;
+  
+# 35 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl" 3
+ (void) ((!!(
+# 35 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl"
+ a <= static_cast<T>(1)
+# 35 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl" 3
+ )) || (_assert(
+# 35 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl"
+ "a <= static_cast<T>(1)"
+# 35 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl",35),0))
+# 35 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.inl"
+                               ;
+
+  return x * (static_cast<T>(1) - a) + (y * a);
+ }
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q> slerp(qua<T, Q> const& x, qua<T, Q> const& y, T a)
+ {
+  static_assert(std::numeric_limits<T>::is_iec559 || 0, "'slerp' only accept floating-point inputs");
+
+  qua<T, Q> z = y;
+
+  T cosTheta = dot(x, y);
+
+
+
+  if(cosTheta < static_cast<T>(0))
+  {
+   z = -y;
+   cosTheta = -cosTheta;
+  }
+
+
+  if(cosTheta > static_cast<T>(1) - epsilon<T>())
+  {
+
+   return qua<T, Q>::wxyz(
+    mix(x.w, z.w, a),
+    mix(x.x, z.x, a),
+    mix(x.y, z.y, a),
+    mix(x.z, z.z, a));
+  }
+  else
+  {
+
+   T angle = acos(cosTheta);
+   return (sin((static_cast<T>(1) - a) * angle) * x + sin(a * angle) * z) / sin(angle);
+  }
+ }
+
+    template<typename T, typename S, qualifier Q>
+    inline qua<T, Q> slerp(qua<T, Q> const& x, qua<T, Q> const& y, T a, S k)
+    {
+        static_assert(std::numeric_limits<T>::is_iec559 || 0, "'slerp' only accept floating-point inputs");
+        static_assert(std::numeric_limits<S>::is_integer, "'slerp' only accept integer for spin count");
+
+        qua<T, Q> z = y;
+
+        T cosTheta = dot(x, y);
+
+
+
+        if (cosTheta < static_cast<T>(0))
+        {
+            z = -y;
+            cosTheta = -cosTheta;
+        }
+
+
+        if (cosTheta > static_cast<T>(1) - epsilon<T>())
+        {
+
+            return qua<T, Q>::wxyz(
+                mix(x.w, z.w, a),
+                mix(x.x, z.x, a),
+                mix(x.y, z.y, a),
+                mix(x.z, z.z, a));
+        }
+        else
+        {
+
+            T angle = acos(cosTheta);
+            T phi = angle + static_cast<T>(k) * glm::pi<T>();
+            return (sin(angle - a * phi)* x + sin(a * phi) * z) / sin(angle);
+        }
+    }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> conjugate(qua<T, Q> const& q)
+ {
+  return qua<T, Q>::wxyz(q.w, -q.x, -q.y, -q.z);
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> inverse(qua<T, Q> const& q)
+ {
+  return conjugate(q) / dot(q, q);
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> isnan(qua<T, Q> const& q)
+ {
+  static_assert(std::numeric_limits<T>::is_iec559 || 0, "'isnan' only accept floating-point inputs");
+
+  return vec<4, bool, Q>(isnan(q.x), isnan(q.y), isnan(q.z), isnan(q.w));
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> isinf(qua<T, Q> const& q)
+ {
+  static_assert(std::numeric_limits<T>::is_iec559 || 0, "'isinf' only accept floating-point inputs");
+
+  return vec<4, bool, Q>(isinf(q.x), isinf(q.y), isinf(q.z), isinf(q.w));
+ }
+}
+# 136 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_common.hpp" 2
+# 21 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float.hpp" 1
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float.hpp"
+       
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.hpp" 1
+
+
+
+       
+
+
+
+
+
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_relational.hpp" 1
+# 17 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_relational.hpp"
+       
+# 26 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_relational.hpp"
+namespace glm
+{
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<4, bool, Q> equal(qua<T, Q> const& x, qua<T, Q> const& y);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<4, bool, Q> equal(qua<T, Q> const& x, qua<T, Q> const& y, T epsilon);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<4, bool, Q> notEqual(qua<T, Q> const& x, qua<T, Q> const& y);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<4, bool, Q> notEqual(qua<T, Q> const& x, qua<T, Q> const& y, T epsilon);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_relational.inl" 1
+namespace glm
+{
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> equal(qua<T, Q> const& x, qua<T, Q> const& y)
+ {
+  vec<4, bool, Q> Result;
+  for(length_t i = 0; i < x.length(); ++i)
+   Result[i] = x[i] == y[i];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> equal(qua<T, Q> const& x, qua<T, Q> const& y, T epsilon)
+ {
+  vec<4, T, Q> v(x.x - y.x, x.y - y.y, x.z - y.z, x.w - y.w);
+  return lessThan(abs(v), vec<4, T, Q>(epsilon));
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> notEqual(qua<T, Q> const& x, qua<T, Q> const& y)
+ {
+  vec<4, bool, Q> Result;
+  for(length_t i = 0; i < x.length(); ++i)
+   Result[i] = x[i] != y[i];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> notEqual(qua<T, Q> const& x, qua<T, Q> const& y, T epsilon)
+ {
+  vec<4, T, Q> v(x.x - y.x, x.y - y.y, x.z - y.z, x.w - y.w);
+  return greaterThanEqual(abs(v), vec<4, T, Q>(epsilon));
+ }
+}
+# 63 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_relational.hpp" 2
+# 13 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.hpp" 2
+
+
+
+namespace glm
+{
+
+
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wpedantic"
+# 32 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.hpp"
+ template<typename T, qualifier Q>
+ struct qua
+ {
+
+
+  typedef qua<T, Q> type;
+  typedef T value_type;
+# 57 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.hpp"
+    T x, y, z, w;
+
+
+
+
+
+  typedef length_t length_type;
+
+
+  [[nodiscard]] static constexpr length_type length(){return 4;}
+
+  [[nodiscard]] constexpr T & operator[](length_type i);
+  [[nodiscard]] constexpr T const& operator[](length_type i) const;
+
+
+
+  constexpr qua() = default;
+  constexpr qua(qua<T, Q> const& q) = default;
+  template<qualifier P>
+  constexpr qua(qua<T, P> const& q);
+
+
+
+  constexpr qua(T s, vec<3, T, Q> const& v);
+
+
+
+
+  constexpr qua(T w, T x, T y, T z);
+
+
+  [[nodiscard]] static constexpr qua<T, Q> wxyz(T w, T x, T y, T z);
+
+
+
+  template<typename U, qualifier P>
+  constexpr qua(qua<U, P> const& q);
+
+
+
+   [[nodiscard]] explicit operator mat<3, 3, T, Q>() const;
+   [[nodiscard]] explicit operator mat<4, 4, T, Q>() const;
+# 107 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.hpp"
+  qua(vec<3, T, Q> const& u, vec<3, T, Q> const& v);
+
+
+  constexpr qua(vec<3, T, Q> const& eulerAngles);
+  constexpr qua(mat<3, 3, T, Q> const& q);
+  constexpr qua(mat<4, 4, T, Q> const& q);
+
+
+
+  constexpr qua<T, Q>& operator=(qua<T, Q> const& q) = default;
+
+  template<typename U>
+  constexpr qua<T, Q>& operator=(qua<U, Q> const& q);
+  template<typename U>
+  constexpr qua<T, Q>& operator+=(qua<U, Q> const& q);
+  template<typename U>
+  constexpr qua<T, Q>& operator-=(qua<U, Q> const& q);
+  template<typename U>
+  constexpr qua<T, Q>& operator*=(qua<U, Q> const& q);
+  template<typename U>
+  constexpr qua<T, Q>& operator*=(U s);
+  template<typename U>
+  constexpr qua<T, Q>& operator/=(U s);
+ };
+
+
+
+
+
+#pragma GCC diagnostic pop
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator+(qua<T, Q> const& q);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator-(qua<T, Q> const& q);
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator+(qua<T, Q> const& q, qua<T, Q> const& p);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator-(qua<T, Q> const& q, qua<T, Q> const& p);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator*(qua<T, Q> const& q, qua<T, Q> const& p);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<3, T, Q> operator*(qua<T, Q> const& q, vec<3, T, Q> const& v);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<3, T, Q> operator*(vec<3, T, Q> const& v, qua<T, Q> const& q);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<4, T, Q> operator*(qua<T, Q> const& q, vec<4, T, Q> const& v);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<4, T, Q> operator*(vec<4, T, Q> const& v, qua<T, Q> const& q);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator*(qua<T, Q> const& q, T const& s);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator*(T const& s, qua<T, Q> const& q);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr qua<T, Q> operator/(qua<T, Q> const& q, T const& s);
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr bool operator==(qua<T, Q> const& q1, qua<T, Q> const& q2);
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr bool operator!=(qua<T, Q> const& q1, qua<T, Q> const& q2);
+}
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl" 1
+
+
+
+
+
+
+namespace glm{
+namespace detail
+{
+ template <typename T>
+ struct genTypeTrait<qua<T> >
+ {
+  static const genTypeEnum GENTYPE = GENTYPE_QUAT;
+ };
+
+ template<typename T, qualifier Q, bool Aligned>
+ struct compute_dot<qua<T, Q>, T, Aligned>
+ {
+  inline constexpr static T call(qua<T, Q> const& a, qua<T, Q> const& b)
+  {
+   vec<4, T, Q> tmp(a.w * b.w, a.x * b.x, a.y * b.y, a.z * b.z);
+   return (tmp.x + tmp.y) + (tmp.z + tmp.w);
+  }
+ };
+
+ template<typename T, qualifier Q, bool Aligned>
+ struct compute_quat_add
+ {
+  inline constexpr static qua<T, Q> call(qua<T, Q> const& q, qua<T, Q> const& p)
+  {
+   return qua<T, Q>::wxyz(q.w + p.w, q.x + p.x, q.y + p.y, q.z + p.z);
+  }
+ };
+
+ template<typename T, qualifier Q, bool Aligned>
+ struct compute_quat_sub
+ {
+  inline constexpr static qua<T, Q> call(qua<T, Q> const& q, qua<T, Q> const& p)
+  {
+   return qua<T, Q>::wxyz(q.w - p.w, q.x - p.x, q.y - p.y, q.z - p.z);
+  }
+ };
+
+ template<typename T, qualifier Q, bool Aligned>
+ struct compute_quat_mul_scalar
+ {
+  inline constexpr static qua<T, Q> call(qua<T, Q> const& q, T s)
+  {
+   return qua<T, Q>::wxyz(q.w * s, q.x * s, q.y * s, q.z * s);
+  }
+ };
+
+ template<typename T, qualifier Q, bool Aligned>
+ struct compute_quat_div_scalar
+ {
+  inline constexpr static qua<T, Q> call(qua<T, Q> const& q, T s)
+  {
+   return qua<T, Q>::wxyz(q.w / s, q.x / s, q.y / s, q.z / s);
+  }
+ };
+
+ template<typename T, qualifier Q, bool Aligned>
+ struct compute_quat_mul_vec4
+ {
+  inline constexpr static vec<4, T, Q> call(qua<T, Q> const& q, vec<4, T, Q> const& v)
+  {
+   return vec<4, T, Q>(q * vec<3, T, Q>(v), v.w);
+  }
+ };
+}
+
+
+
+ template<typename T, qualifier Q>
+ inline constexpr T & qua<T, Q>::operator[](typename qua<T, Q>::length_type i)
+ {
+  (
+# 77 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl" 3
+ (void) ((!!(
+# 77 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ (i) >= 0 && (i) < (this->length())
+# 77 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl" 3
+ )) || (_assert(
+# 77 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ "(i) >= 0 && (i) < (this->length())"
+# 77 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl",77),0))
+# 77 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ );
+
+
+
+   return (&x)[i];
+
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr T const& qua<T, Q>::operator[](typename qua<T, Q>::length_type i) const
+ {
+  (
+# 88 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl" 3
+ (void) ((!!(
+# 88 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ (i) >= 0 && (i) < (this->length())
+# 88 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl" 3
+ )) || (_assert(
+# 88 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ "(i) >= 0 && (i) < (this->length())"
+# 88 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl" 3
+ ,"C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl",88),0))
+# 88 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ );
+
+
+
+   return (&x)[i];
+
+ }
+# 122 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ template<typename T, qualifier Q>
+ template<qualifier P>
+ inline constexpr qua<T, Q>::qua(qua<T, P> const& q)
+
+
+
+   : x(q.x), y(q.y), z(q.z), w(q.w)
+
+ {}
+
+
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q>::qua(T s, vec<3, T, Q> const& v)
+
+
+
+   : x(v.x), y(v.y), z(v.z), w(s)
+
+ {}
+
+ template <typename T, qualifier Q>
+
+
+
+ inline constexpr qua<T, Q>::qua(T _w, T _x, T _y, T _z)
+
+
+
+
+   : x(_x), y(_y), z(_z), w(_w)
+
+ {}
+
+ template <typename T, qualifier Q>
+ constexpr qua<T, Q> qua<T, Q>::wxyz(T w, T x, T y, T z) {
+
+
+
+  return qua<T, Q>(w, x, y, z);
+
+ }
+
+
+
+ template<typename T, qualifier Q>
+ template<typename U, qualifier P>
+ inline constexpr qua<T, Q>::qua(qua<U, P> const& q)
+
+
+
+   : x(static_cast<T>(q.x)), y(static_cast<T>(q.y)), z(static_cast<T>(q.z)), w(static_cast<T>(q.w))
+
+ {}
+# 195 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ template<typename T, qualifier Q>
+ inline qua<T, Q>::qua(vec<3, T, Q> const& u, vec<3, T, Q> const& v)
+ {
+  T norm_u_norm_v = sqrt(dot(u, u) * dot(v, v));
+  T real_part = norm_u_norm_v + dot(u, v);
+  vec<3, T, Q> t;
+
+  if(real_part < static_cast<T>(1.e-6f) * norm_u_norm_v)
+  {
+
+
+
+   real_part = static_cast<T>(0);
+   t = abs(u.x) > abs(u.z) ? vec<3, T, Q>(-u.y, u.x, static_cast<T>(0)) : vec<3, T, Q>(static_cast<T>(0), -u.z, u.y);
+  }
+  else
+  {
+
+   t = cross(u, v);
+  }
+
+  *this = normalize(qua<T, Q>::wxyz(real_part, t.x, t.y, t.z));
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q>::qua(vec<3, T, Q> const& eulerAngle)
+ {
+  vec<3, T, Q> c = glm::cos(eulerAngle * T(0.5));
+  vec<3, T, Q> s = glm::sin(eulerAngle * T(0.5));
+
+  this->w = c.x * c.y * c.z + s.x * s.y * s.z;
+  this->x = s.x * c.y * c.z - c.x * s.y * s.z;
+  this->y = c.x * s.y * c.z + s.x * c.y * s.z;
+  this->z = c.x * c.y * s.z - s.x * s.y * c.z;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q>::qua(mat<3, 3, T, Q> const& m)
+ {
+  *this = quat_cast(m);
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q>::qua(mat<4, 4, T, Q> const& m)
+ {
+  *this = quat_cast(m);
+ }
+
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q>::operator mat<3, 3, T, Q>() const
+ {
+  return mat3_cast(*this);
+ }
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q>::operator mat<4, 4, T, Q>() const
+ {
+  return mat4_cast(*this);
+ }
+# 271 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.inl"
+ template<typename T, qualifier Q>
+ template<typename U>
+ inline constexpr qua<T, Q> & qua<T, Q>::operator=(qua<U, Q> const& q)
+ {
+  this->w = static_cast<T>(q.w);
+  this->x = static_cast<T>(q.x);
+  this->y = static_cast<T>(q.y);
+  this->z = static_cast<T>(q.z);
+  return *this;
+ }
+
+ template<typename T, qualifier Q>
+ template<typename U>
+ inline constexpr qua<T, Q> & qua<T, Q>::operator+=(qua<U, Q> const& q)
+ {
+  return (*this = detail::compute_quat_add<T, Q, detail::is_aligned<Q>::value>::call(*this, qua<T, Q>(q)));
+ }
+
+ template<typename T, qualifier Q>
+ template<typename U>
+ inline constexpr qua<T, Q> & qua<T, Q>::operator-=(qua<U, Q> const& q)
+ {
+  return (*this = detail::compute_quat_sub<T, Q, detail::is_aligned<Q>::value>::call(*this, qua<T, Q>(q)));
+ }
+
+ template<typename T, qualifier Q>
+ template<typename U>
+ inline constexpr qua<T, Q> & qua<T, Q>::operator*=(qua<U, Q> const& r)
+ {
+  qua<T, Q> const p(*this);
+  qua<T, Q> const q(r);
+
+  this->w = p.w * q.w - p.x * q.x - p.y * q.y - p.z * q.z;
+  this->x = p.w * q.x + p.x * q.w + p.y * q.z - p.z * q.y;
+  this->y = p.w * q.y + p.y * q.w + p.z * q.x - p.x * q.z;
+  this->z = p.w * q.z + p.z * q.w + p.x * q.y - p.y * q.x;
+  return *this;
+ }
+
+ template<typename T, qualifier Q>
+ template<typename U>
+ inline constexpr qua<T, Q> & qua<T, Q>::operator*=(U s)
+ {
+  return (*this = detail::compute_quat_mul_scalar<T, Q, detail::is_aligned<Q>::value>::call(*this, static_cast<U>(s)));
+ }
+
+ template<typename T, qualifier Q>
+ template<typename U>
+ inline constexpr qua<T, Q> & qua<T, Q>::operator/=(U s)
+ {
+  return (*this = detail::compute_quat_div_scalar<T, Q, detail::is_aligned<Q>::value>::call(*this, static_cast<U>(s)));
+ }
+
+
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator+(qua<T, Q> const& q)
+ {
+  return q;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator-(qua<T, Q> const& q)
+ {
+  return qua<T, Q>::wxyz(-q.w, -q.x, -q.y, -q.z);
+ }
+
+
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator+(qua<T, Q> const& q, qua<T, Q> const& p)
+ {
+  return qua<T, Q>(q) += p;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator-(qua<T, Q> const& q, qua<T, Q> const& p)
+ {
+  return qua<T, Q>(q) -= p;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator*(qua<T, Q> const& q, qua<T, Q> const& p)
+ {
+  return qua<T, Q>(q) *= p;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<3, T, Q> operator*(qua<T, Q> const& q, vec<3, T, Q> const& v)
+ {
+  vec<3, T, Q> const QuatVector(q.x, q.y, q.z);
+  vec<3, T, Q> const uv(glm::cross(QuatVector, v));
+  vec<3, T, Q> const uuv(glm::cross(QuatVector, uv));
+
+  return v + ((uv * q.w) + uuv) * static_cast<T>(2);
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<3, T, Q> operator*(vec<3, T, Q> const& v, qua<T, Q> const& q)
+ {
+  return glm::inverse(q) * v;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<4, T, Q> operator*(qua<T, Q> const& q, vec<4, T, Q> const& v)
+ {
+  return detail::compute_quat_mul_vec4<T, Q, detail::is_aligned<Q>::value>::call(q, v);
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<4, T, Q> operator*(vec<4, T, Q> const& v, qua<T, Q> const& q)
+ {
+  return glm::inverse(q) * v;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator*(qua<T, Q> const& q, T const& s)
+ {
+  return qua<T, Q>::wxyz(
+   q.w * s, q.x * s, q.y * s, q.z * s);
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator*(T const& s, qua<T, Q> const& q)
+ {
+  return q * s;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr qua<T, Q> operator/(qua<T, Q> const& q, T const& s)
+ {
+  return qua<T, Q>::wxyz(
+   q.w / s, q.x / s, q.y / s, q.z / s);
+ }
+
+
+
+ template<typename T, qualifier Q>
+ inline constexpr bool operator==(qua<T, Q> const& q1, qua<T, Q> const& q2)
+ {
+  return q1.x == q2.x && q1.y == q2.y && q1.z == q2.z && q1.w == q2.w;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr bool operator!=(qua<T, Q> const& q1, qua<T, Q> const& q2)
+ {
+  return q1.x != q2.x || q1.y != q2.y || q1.z != q2.z || q1.w != q2.w;
+ }
+}
+# 193 "C:/dev/Iris/build/_deps/glm-src/glm/detail/type_quat.hpp" 2
+# 24 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float.hpp" 2
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef qua<float, defaultp> quat;
+
+
+}
+# 22 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float_precision.hpp" 1
+# 11 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float_precision.hpp"
+       
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_float_precision.hpp"
+namespace glm
+{
+
+
+
+
+ typedef qua<float, lowp> lowp_quat;
+
+
+ typedef qua<float, mediump> mediump_quat;
+
+
+ typedef qua<float, highp> highp_quat;
+
+
+}
+# 23 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double.hpp" 1
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double.hpp"
+       
+# 29 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double.hpp"
+namespace glm
+{
+
+
+
+
+ typedef qua<double, defaultp> dquat;
+
+
+}
+# 24 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double_precision.hpp" 1
+# 11 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double_precision.hpp"
+       
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_double_precision.hpp"
+namespace glm
+{
+
+
+
+
+
+
+ typedef qua<double, lowp> lowp_dquat;
+
+
+
+
+ typedef qua<double, mediump> mediump_dquat;
+
+
+
+
+ typedef qua<double, highp> highp_dquat;
+
+
+}
+# 25 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.hpp" 1
+# 18 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.hpp"
+       
+# 31 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.hpp"
+namespace glm
+{
+# 42 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] T angle(qua<T, Q> const& x);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> axis(qua<T, Q> const& x);
+# 59 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> angleAxis(T const& angle, vec<3, T, Q> const& axis);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.inl" 1
+
+
+namespace glm
+{
+ template<typename T, qualifier Q>
+ inline T angle(qua<T, Q> const& x)
+ {
+  if (abs(x.w) > cos_one_over_two<T>())
+  {
+   T const a = asin(sqrt(x.x * x.x + x.y * x.y + x.z * x.z)) * static_cast<T>(2);
+   if(x.w < static_cast<T>(0))
+    return pi<T>() * static_cast<T>(2) - a;
+   return a;
+  }
+
+  return acos(x.w) * static_cast<T>(2);
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<3, T, Q> axis(qua<T, Q> const& x)
+ {
+  T const tmp1 = static_cast<T>(1) - x.w * x.w;
+  if(tmp1 <= static_cast<T>(0))
+   return vec<3, T, Q>(0, 0, 1);
+  T const tmp2 = static_cast<T>(1) / sqrt(tmp1);
+  return vec<3, T, Q>(x.x * tmp2, x.y * tmp2, x.z * tmp2);
+ }
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q> angleAxis(T const& angle, vec<3, T, Q> const& v)
+ {
+  T const a(angle);
+  T const s = glm::sin(a * static_cast<T>(0.5));
+
+  return qua<T, Q>(glm::cos(a * static_cast<T>(0.5)), v * s);
+ }
+}
+# 66 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_trigonometric.hpp" 2
+# 28 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.hpp" 1
+# 18 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.hpp"
+       
+# 29 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.hpp"
+namespace glm
+{
+# 42 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> rotate(qua<T, Q> const& q, T const& angle, vec<3, T, Q> const& axis);
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.inl" 1
+namespace glm
+{
+ template<typename T, qualifier Q>
+ inline qua<T, Q> rotate(qua<T, Q> const& q, T const& angle, vec<3, T, Q> const& v)
+ {
+  vec<3, T, Q> Tmp = v;
+
+
+  T len = glm::length(Tmp);
+  if(abs(len - static_cast<T>(1)) > static_cast<T>(0.001))
+  {
+   T oneOverLen = static_cast<T>(1) / len;
+   Tmp.x *= oneOverLen;
+   Tmp.y *= oneOverLen;
+   Tmp.z *= oneOverLen;
+  }
+
+  T const AngleRad(angle);
+  T const Sin = sin(AngleRad * static_cast<T>(0.5));
+
+  return q * qua<T, Q>::wxyz(cos(AngleRad * static_cast<T>(0.5)), Tmp.x * Sin, Tmp.y * Sin, Tmp.z * Sin);
+ }
+}
+# 48 "C:/dev/Iris/build/_deps/glm-src/glm/ext/quaternion_transform.hpp" 2
+# 29 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 38 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp"
+namespace glm
+{
+# 49 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp"
+ template<typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> eulerAngles(qua<T, Q> const& x);
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] T roll(qua<T, Q> const& x);
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] T pitch(qua<T, Q> const& x);
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] T yaw(qua<T, Q> const& x);
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] mat<3, 3, T, Q> mat3_cast(qua<T, Q> const& x);
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] mat<4, 4, T, Q> mat4_cast(qua<T, Q> const& x);
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> quat_cast(mat<3, 3, T, Q> const& x);
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> quat_cast(mat<4, 4, T, Q> const& x);
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<4, bool, Q> lessThan(qua<T, Q> const& x, qua<T, Q> const& y);
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<4, bool, Q> lessThanEqual(qua<T, Q> const& x, qua<T, Q> const& y);
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<4, bool, Q> greaterThan(qua<T, Q> const& x, qua<T, Q> const& y);
+
+
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] constexpr vec<4, bool, Q> greaterThanEqual(qua<T, Q> const& x, qua<T, Q> const& y);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> quatLookAt(
+  vec<3, T, Q> const& direction,
+  vec<3, T, Q> const& up);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> quatLookAtRH(
+  vec<3, T, Q> const& direction,
+  vec<3, T, Q> const& up);
+
+
+
+
+
+ template<typename T, qualifier Q>
+ [[nodiscard]] qua<T, Q> quatLookAtLH(
+  vec<3, T, Q> const& direction,
+  vec<3, T, Q> const& up);
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl" 1
+
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/epsilon.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/epsilon.hpp"
+       
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/detail/setup.hpp" 1
+# 18 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/epsilon.hpp" 2
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] vec<L, bool, Q> epsilonEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T const& epsilon);
+
+
+
+
+
+ template<typename genType>
+ [[nodiscard]] bool epsilonEqual(genType const& x, genType const& y, genType const& epsilon);
+
+
+
+
+
+ template<length_t L, typename T, qualifier Q>
+ [[nodiscard]] vec<L, bool, Q> epsilonNotEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T const& epsilon);
+
+
+
+
+
+ template<typename genType>
+ [[nodiscard]] bool epsilonNotEqual(genType const& x, genType const& y, genType const& epsilon);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/epsilon.inl" 1
+
+
+
+
+
+
+namespace glm
+{
+ template<>
+ inline bool epsilonEqual
+ (
+  float const& x,
+  float const& y,
+  float const& epsilon
+ )
+ {
+  return abs(x - y) < epsilon;
+ }
+
+ template<>
+ inline bool epsilonEqual
+ (
+  double const& x,
+  double const& y,
+  double const& epsilon
+ )
+ {
+  return abs(x - y) < epsilon;
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline vec<L, bool, Q> epsilonEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T const& epsilon)
+ {
+  return lessThan(abs(x - y), vec<L, T, Q>(epsilon));
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline vec<L, bool, Q> epsilonEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, T, Q> const& epsilon)
+ {
+  return lessThan(abs(x - y), vec<L, T, Q>(epsilon));
+ }
+
+ template<>
+ inline bool epsilonNotEqual(float const& x, float const& y, float const& epsilon)
+ {
+  return abs(x - y) >= epsilon;
+ }
+
+ template<>
+ inline bool epsilonNotEqual(double const& x, double const& y, double const& epsilon)
+ {
+  return abs(x - y) >= epsilon;
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline vec<L, bool, Q> epsilonNotEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, T const& epsilon)
+ {
+  return greaterThanEqual(abs(x - y), vec<L, T, Q>(epsilon));
+ }
+
+ template<length_t L, typename T, qualifier Q>
+ inline vec<L, bool, Q> epsilonNotEqual(vec<L, T, Q> const& x, vec<L, T, Q> const& y, vec<L, T, Q> const& epsilon)
+ {
+  return greaterThanEqual(abs(x - y), vec<L, T, Q>(epsilon));
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> epsilonEqual(qua<T, Q> const& x, qua<T, Q> const& y, T const& epsilon)
+ {
+  vec<4, T, Q> v(x.x - y.x, x.y - y.y, x.z - y.z, x.w - y.w);
+  return lessThan(abs(v), vec<4, T, Q>(epsilon));
+ }
+
+ template<typename T, qualifier Q>
+ inline vec<4, bool, Q> epsilonNotEqual(qua<T, Q> const& x, qua<T, Q> const& y, T const& epsilon)
+ {
+  vec<4, T, Q> v(x.x - y.x, x.y - y.y, x.z - y.z, x.w - y.w);
+  return greaterThanEqual(abs(v), vec<4, T, Q>(epsilon));
+ }
+}
+# 61 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/epsilon.hpp" 2
+# 5 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl" 2
+
+
+namespace glm
+{
+ template<typename T, qualifier Q>
+ inline vec<3, T, Q> eulerAngles(qua<T, Q> const& x)
+ {
+  return vec<3, T, Q>(pitch(x), yaw(x), roll(x));
+ }
+
+ template<typename T, qualifier Q>
+ inline T roll(qua<T, Q> const& q)
+ {
+  T const y = static_cast<T>(2) * (q.x * q.y + q.w * q.z);
+  T const x = q.w * q.w + q.x * q.x - q.y * q.y - q.z * q.z;
+
+  if(all(equal(vec<2, T, Q>(x, y), vec<2, T, Q>(0), epsilon<T>())))
+   return static_cast<T>(0);
+
+  return static_cast<T>(atan(y, x));
+ }
+
+ template<typename T, qualifier Q>
+ inline T pitch(qua<T, Q> const& q)
+ {
+
+  T const y = static_cast<T>(2) * (q.y * q.z + q.w * q.x);
+  T const x = q.w * q.w - q.x * q.x - q.y * q.y + q.z * q.z;
+
+  if(all(equal(vec<2, T, Q>(x, y), vec<2, T, Q>(0), epsilon<T>())))
+   return static_cast<T>(static_cast<T>(2) * atan(q.x, q.w));
+
+  return static_cast<T>(atan(y, x));
+ }
+
+ template<typename T, qualifier Q>
+ inline T yaw(qua<T, Q> const& q)
+ {
+  return asin(clamp(static_cast<T>(-2) * (q.x * q.z - q.w * q.y), static_cast<T>(-1), static_cast<T>(1)));
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<3, 3, T, Q> mat3_cast(qua<T, Q> const& q)
+ {
+  mat<3, 3, T, Q> Result(T(1));
+  T qxx(q.x * q.x);
+  T qyy(q.y * q.y);
+  T qzz(q.z * q.z);
+  T qxz(q.x * q.z);
+  T qxy(q.x * q.y);
+  T qyz(q.y * q.z);
+  T qwx(q.w * q.x);
+  T qwy(q.w * q.y);
+  T qwz(q.w * q.z);
+
+  Result[0][0] = T(1) - T(2) * (qyy + qzz);
+  Result[0][1] = T(2) * (qxy + qwz);
+  Result[0][2] = T(2) * (qxz - qwy);
+
+  Result[1][0] = T(2) * (qxy - qwz);
+  Result[1][1] = T(1) - T(2) * (qxx + qzz);
+  Result[1][2] = T(2) * (qyz + qwx);
+
+  Result[2][0] = T(2) * (qxz + qwy);
+  Result[2][1] = T(2) * (qyz - qwx);
+  Result[2][2] = T(1) - T(2) * (qxx + qyy);
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline mat<4, 4, T, Q> mat4_cast(qua<T, Q> const& q)
+ {
+  return mat<4, 4, T, Q>(mat3_cast(q));
+ }
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q> quat_cast(mat<3, 3, T, Q> const& m)
+ {
+  T fourXSquaredMinus1 = m[0][0] - m[1][1] - m[2][2];
+  T fourYSquaredMinus1 = m[1][1] - m[0][0] - m[2][2];
+  T fourZSquaredMinus1 = m[2][2] - m[0][0] - m[1][1];
+  T fourWSquaredMinus1 = m[0][0] + m[1][1] + m[2][2];
+
+  int biggestIndex = 0;
+  T fourBiggestSquaredMinus1 = fourWSquaredMinus1;
+  if(fourXSquaredMinus1 > fourBiggestSquaredMinus1)
+  {
+   fourBiggestSquaredMinus1 = fourXSquaredMinus1;
+   biggestIndex = 1;
+  }
+  if(fourYSquaredMinus1 > fourBiggestSquaredMinus1)
+  {
+   fourBiggestSquaredMinus1 = fourYSquaredMinus1;
+   biggestIndex = 2;
+  }
+  if(fourZSquaredMinus1 > fourBiggestSquaredMinus1)
+  {
+   fourBiggestSquaredMinus1 = fourZSquaredMinus1;
+   biggestIndex = 3;
+  }
+
+  T biggestVal = sqrt(fourBiggestSquaredMinus1 + static_cast<T>(1)) * static_cast<T>(0.5);
+  T mult = static_cast<T>(0.25) / biggestVal;
+
+  switch(biggestIndex)
+  {
+  case 0:
+   return qua<T, Q>::wxyz(biggestVal, (m[1][2] - m[2][1]) * mult, (m[2][0] - m[0][2]) * mult, (m[0][1] - m[1][0]) * mult);
+  case 1:
+   return qua<T, Q>::wxyz((m[1][2] - m[2][1]) * mult, biggestVal, (m[0][1] + m[1][0]) * mult, (m[2][0] + m[0][2]) * mult);
+  case 2:
+   return qua<T, Q>::wxyz((m[2][0] - m[0][2]) * mult, (m[0][1] + m[1][0]) * mult, biggestVal, (m[1][2] + m[2][1]) * mult);
+  case 3:
+   return qua<T, Q>::wxyz((m[0][1] - m[1][0]) * mult, (m[2][0] + m[0][2]) * mult, (m[1][2] + m[2][1]) * mult, biggestVal);
+  default:
+   
+# 120 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl" 3
+  (void) ((!!(
+# 120 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl"
+  false
+# 120 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl" 3
+  )) || (_assert(
+# 120 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl"
+  "false"
+# 120 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl" 3
+  ,"C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl",120),0))
+# 120 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.inl"
+               ;
+   return qua<T, Q>::wxyz(1, 0, 0, 0);
+  }
+ }
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q> quat_cast(mat<4, 4, T, Q> const& m4)
+ {
+  return quat_cast(mat<3, 3, T, Q>(m4));
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<4, bool, Q> lessThan(qua<T, Q> const& x, qua<T, Q> const& y)
+ {
+  vec<4, bool, Q> Result(false, false, false, false);
+  for(length_t i = 0; i < x.length(); ++i)
+   Result[i] = x[i] < y[i];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<4, bool, Q> lessThanEqual(qua<T, Q> const& x, qua<T, Q> const& y)
+ {
+  vec<4, bool, Q> Result(false, false, false, false);
+  for(length_t i = 0; i < x.length(); ++i)
+   Result[i] = x[i] <= y[i];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<4, bool, Q> greaterThan(qua<T, Q> const& x, qua<T, Q> const& y)
+ {
+  vec<4, bool, Q> Result(false, false, false, false);
+  for(length_t i = 0; i < x.length(); ++i)
+   Result[i] = x[i] > y[i];
+  return Result;
+ }
+
+ template<typename T, qualifier Q>
+ inline constexpr vec<4, bool, Q> greaterThanEqual(qua<T, Q> const& x, qua<T, Q> const& y)
+ {
+  vec<4, bool, Q> Result(false, false, false, false);
+  for(length_t i = 0; i < x.length(); ++i)
+   Result[i] = x[i] >= y[i];
+  return Result;
+ }
+
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q> quatLookAt(vec<3, T, Q> const& direction, vec<3, T, Q> const& up)
+ {
+
+
+
+   return quatLookAtRH(direction, up);
+
+ }
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q> quatLookAtRH(vec<3, T, Q> const& direction, vec<3, T, Q> const& up)
+ {
+  mat<3, 3, T, Q> Result;
+
+  Result[2] = -direction;
+  vec<3, T, Q> const& Right = cross(up, Result[2]);
+  Result[0] = Right * inversesqrt(max(static_cast<T>(0.00001), dot(Right, Right)));
+  Result[1] = cross(Result[2], Result[0]);
+
+  return quat_cast(Result);
+ }
+
+ template<typename T, qualifier Q>
+ inline qua<T, Q> quatLookAtLH(vec<3, T, Q> const& direction, vec<3, T, Q> const& up)
+ {
+  mat<3, 3, T, Q> Result;
+
+  Result[2] = direction;
+  vec<3, T, Q> const& Right = cross(up, Result[2]);
+  Result[0] = Right * inversesqrt(max(static_cast<T>(0.00001), dot(Right, Right)));
+  Result[1] = cross(Result[2], Result[0]);
+
+  return quat_cast(Result);
+ }
+}
+# 174 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/quaternion.hpp" 2
+# 38 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 1
+# 13 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp"
+       
+
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_bool1.hpp" 1
+# 13 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_bool1.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, bool, defaultp> bvec1;
+
+
+}
+# 17 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_bool1_precision.hpp" 1
+# 11 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_bool1_precision.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, bool, highp> highp_bvec1;
+
+
+ typedef vec<1, bool, mediump> mediump_bvec1;
+
+
+ typedef vec<1, bool, lowp> lowp_bvec1;
+
+
+}
+# 18 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_float1.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_float1.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, float, defaultp> vec1;
+
+
+}
+# 19 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_float1_precision.hpp" 1
+# 13 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_float1_precision.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, float, highp> highp_vec1;
+
+
+ typedef vec<1, float, mediump> mediump_vec1;
+
+
+ typedef vec<1, float, lowp> lowp_vec1;
+
+
+}
+# 20 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_double1.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_double1.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, double, defaultp> dvec1;
+
+
+}
+# 21 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_double1_precision.hpp" 1
+# 13 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_double1_precision.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, double, highp> highp_dvec1;
+
+
+ typedef vec<1, double, mediump> mediump_dvec1;
+
+
+ typedef vec<1, double, lowp> lowp_dvec1;
+
+
+}
+# 22 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_int1.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_int1.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, int, defaultp> ivec1;
+
+
+}
+# 23 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_int1_sized.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_int1_sized.hpp"
+       
+# 23 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_int1_sized.hpp"
+namespace glm
+{
+
+
+
+
+
+
+ typedef vec<1, int8, defaultp> i8vec1;
+
+
+
+
+ typedef vec<1, int16, defaultp> i16vec1;
+
+
+
+
+ typedef vec<1, int32, defaultp> i32vec1;
+
+
+
+
+ typedef vec<1, int64, defaultp> i64vec1;
+
+
+}
+# 24 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_uint1.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_uint1.hpp"
+       
+
+
+
+
+
+
+
+namespace glm
+{
+
+
+
+
+ typedef vec<1, unsigned int, defaultp> uvec1;
+
+
+}
+# 25 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_uint1_sized.hpp" 1
+# 14 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_uint1_sized.hpp"
+       
+# 23 "C:/dev/Iris/build/_deps/glm-src/glm/ext/vector_uint1_sized.hpp"
+namespace glm
+{
+
+
+
+
+
+
+ typedef vec<1, uint8, defaultp> u8vec1;
+
+
+
+
+ typedef vec<1, uint16, defaultp> u16vec1;
+
+
+
+
+ typedef vec<1, uint32, defaultp> u32vec1;
+
+
+
+
+ typedef vec<1, uint64, defaultp> u64vec1;
+
+
+}
+# 26 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/vec1.hpp" 2
+# 39 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp" 2
+# 51 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp"
+# 1 "C:/mingw64/include/c++/15.2.0/cstring" 1 3
+# 47 "C:/mingw64/include/c++/15.2.0/cstring" 3
+# 1 "C:/mingw64/include/c++/15.2.0/bits/version.h" 1 3
+# 48 "C:/mingw64/include/c++/15.2.0/cstring" 2 3
+# 1 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 1 3
+# 21 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 3
+
+# 21 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 3
+extern "C" {
+# 45 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 3
+  __attribute__ ((__dllimport__)) void *__attribute__((__cdecl__)) _memccpy(void *_Dst,const void *_Src,int _Val,size_t _MaxCount);
+  void *__attribute__((__cdecl__)) memchr(const void *_Buf ,int _Val,size_t _MaxCount);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _memicmp(const void *_Buf1,const void *_Buf2,size_t _Size);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _memicmp_l(const void *_Buf1,const void *_Buf2,size_t _Size,_locale_t _Locale);
+  int __attribute__((__cdecl__)) memcmp(const void *_Buf1,const void *_Buf2,size_t _Size);
+  void * __attribute__((__cdecl__)) memcpy(void * __restrict__ _Dst,const void * __restrict__ _Src,size_t _Size) ;
+  __attribute__((dllimport)) errno_t __attribute__((__cdecl__)) memcpy_s (void *_dest,size_t _numberOfElements,const void *_src,size_t _count);
+  void * __attribute__((__cdecl__)) mempcpy (void *_Dst, const void *_Src, size_t _Size);
+  void * __attribute__((__cdecl__)) memset(void *_Dst,int _Val,size_t _Size);
+
+  void * __attribute__((__cdecl__)) memccpy(void *_Dst,const void *_Src,int _Val,size_t _Size) ;
+  int __attribute__((__cdecl__)) memicmp(const void *_Buf1,const void *_Buf2,size_t _Size) ;
+
+
+  char * __attribute__((__cdecl__)) _strset(char *_Str,int _Val) ;
+  char * __attribute__((__cdecl__)) _strset_l(char *_Str,int _Val,_locale_t _Locale) ;
+  char * __attribute__((__cdecl__)) strcpy(char * __restrict__ _Dest,const char * __restrict__ _Source);
+  char * __attribute__((__cdecl__)) strcat(char * __restrict__ _Dest,const char * __restrict__ _Source);
+  int __attribute__((__cdecl__)) strcmp(const char *_Str1,const char *_Str2);
+  size_t __attribute__((__cdecl__)) strlen(const char *_Str);
+  size_t __attribute__((__cdecl__)) strnlen(const char *_Str,size_t _MaxCount);
+  void *__attribute__((__cdecl__)) memmove(void *_Dst,const void *_Src,size_t _Size) ;
+
+
+
+
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strdup(const char *_Src);
+
+
+
+  char *__attribute__((__cdecl__)) strchr(const char *_Str,int _Val);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricmp(const char *_Str1,const char *_Str2);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strcmpi(const char *_Str1,const char *_Str2);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricmp_l(const char *_Str1,const char *_Str2,_locale_t _Locale);
+  int __attribute__((__cdecl__)) strcoll(const char *_Str1,const char *_Str2);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strcoll_l(const char *_Str1,const char *_Str2,_locale_t _Locale);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricoll(const char *_Str1,const char *_Str2);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricoll_l(const char *_Str1,const char *_Str2,_locale_t _Locale);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strncoll (const char *_Str1,const char *_Str2,size_t _MaxCount);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strncoll_l(const char *_Str1,const char *_Str2,size_t _MaxCount,_locale_t _Locale);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicoll (const char *_Str1,const char *_Str2,size_t _MaxCount);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicoll_l(const char *_Str1,const char *_Str2,size_t _MaxCount,_locale_t _Locale);
+  size_t __attribute__((__cdecl__)) strcspn(const char *_Str,const char *_Control);
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strerror(const char *_ErrMsg) ;
+  char *__attribute__((__cdecl__)) strerror(int) ;
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strlwr(char *_String) ;
+  char *strlwr_l(char *_String,_locale_t _Locale) ;
+  char *__attribute__((__cdecl__)) strncat(char * __restrict__ _Dest,const char * __restrict__ _Source,size_t _Count) ;
+  int __attribute__((__cdecl__)) strncmp(const char *_Str1,const char *_Str2,size_t _MaxCount);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicmp(const char *_Str1,const char *_Str2,size_t _MaxCount);
+  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicmp_l(const char *_Str1,const char *_Str2,size_t _MaxCount,_locale_t _Locale);
+  char *strncpy(char * __restrict__ _Dest,const char * __restrict__ _Source,size_t _Count) ;
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strnset(char *_Str,int _Val,size_t _MaxCount) ;
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strnset_l(char *str,int c,size_t count,_locale_t _Locale) ;
+  char *__attribute__((__cdecl__)) strpbrk(const char *_Str,const char *_Control);
+  char *__attribute__((__cdecl__)) strrchr(const char *_Str,int _Ch);
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strrev(char *_Str);
+  size_t __attribute__((__cdecl__)) strspn(const char *_Str,const char *_Control);
+  char *__attribute__((__cdecl__)) strstr(const char *_Str,const char *_SubStr);
+  char *__attribute__((__cdecl__)) strtok(char * __restrict__ _Str,const char * __restrict__ _Delim) ;
+       
+
+  char *strtok_r(char * __restrict__ _Str, const char * __restrict__ _Delim, char ** __restrict__ __last);
+       
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strupr(char *_String) ;
+  __attribute__ ((__dllimport__)) char *_strupr_l(char *_String,_locale_t _Locale) ;
+  size_t __attribute__((__cdecl__)) strxfrm(char * __restrict__ _Dst,const char * __restrict__ _Src,size_t _MaxCount);
+  __attribute__ ((__dllimport__)) size_t __attribute__((__cdecl__)) _strxfrm_l(char * __restrict__ _Dst,const char * __restrict__ _Src,size_t _MaxCount,_locale_t _Locale);
+
+
+
+
+
+
+  char *__attribute__((__cdecl__)) strdup(const char *_Src) ;
+
+
+
+  int __attribute__((__cdecl__)) strcmpi(const char *_Str1,const char *_Str2) ;
+  int __attribute__((__cdecl__)) stricmp(const char *_Str1,const char *_Str2) ;
+  char *__attribute__((__cdecl__)) strlwr(char *_Str) ;
+  int __attribute__((__cdecl__)) strnicmp(const char *_Str1,const char *_Str,size_t _MaxCount) ;
+  int __attribute__((__cdecl__)) strncasecmp (const char *, const char *, size_t);
+  int __attribute__((__cdecl__)) strcasecmp (const char *, const char *);
+
+
+
+
+
+
+
+  char *__attribute__((__cdecl__)) strnset(char *_Str,int _Val,size_t _MaxCount) ;
+  char *__attribute__((__cdecl__)) strrev(char *_Str) ;
+  char *__attribute__((__cdecl__)) strset(char *_Str,int _Val) ;
+  char *__attribute__((__cdecl__)) strupr(char *_Str) ;
+# 222 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 3
+}
+
+
+# 1 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 1 3
+# 9 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 3
+# 1 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 1 3
+# 10 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 2 3
+# 21 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 3
+extern "C" {
+
+
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strset_s(char *_Dst,size_t _DstSize,int _Value);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strset_s(char (&_Dst)[__size], int _Value) { return _strset_s(_Dst,__size,_Value); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strerror_s(char *_Buf,size_t _SizeInBytes,const char *_ErrMsg);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strerror_s(char (&_Buf)[__size], const char * _ErrMsg) { return _strerror_s(_Buf,__size,_ErrMsg); } }
+  __attribute__((dllimport)) errno_t __attribute__((__cdecl__)) strerror_s(char *_Buf,size_t _SizeInBytes,int _ErrNum);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strerror_s(char (&_Buf)[__size], int _ErrNum) { return strerror_s(_Buf,__size,_ErrNum); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strlwr_s(char *_Str,size_t _Size);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strlwr_s(char (&_Str)[__size]) { return _strlwr_s(_Str,__size); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strlwr_s_l(char *_Str,size_t _Size,_locale_t _Locale);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strlwr_s_l(char (&_Str)[__size], _locale_t _Locale) { return _strlwr_s_l(_Str,__size,_Locale); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strnset_s(char *_Str,size_t _Size,int _Val,size_t _MaxCount);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strnset_s(char (&_Str)[__size], int _Val, size_t _MaxCount) { return _strnset_s(_Str,__size,_Val,_MaxCount); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strupr_s(char *_Str,size_t _Size);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strupr_s(char (&_Str)[__size]) { return _strupr_s(_Str,__size); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strupr_s_l(char *_Str,size_t _Size,_locale_t _Locale);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strupr_s_l(char (&_Str)[__size], _locale_t _Locale) { return _strupr_s_l(_Str,__size,_Locale); } }
+
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strncat_s(char *_Dst,size_t _DstSizeInChars,const char *_Src,size_t _MaxCount);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strncat_s(char (&_Dst)[__size], const char * _Src, size_t _MaxCount) { return strncat_s(_Dst,__size,_Src,_MaxCount); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strncat_s_l(char *_Dst,size_t _DstSizeInChars,const char *_Src,size_t _MaxCount,_locale_t _Locale);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strncat_s_l(char (&_Dst)[__size], const char * _Src, size_t _MaxCount, _locale_t _Locale) { return _strncat_s_l(_Dst,__size,_Src,_MaxCount,_Locale); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strcpy_s(char *_Dst, rsize_t _SizeInBytes, const char *_Src);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strcpy_s(char (&_Dest)[__size], const char * _Source) { return strcpy_s(_Dest,__size,_Source); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strncpy_s(char *_Dst, size_t _DstSizeInChars, const char *_Src, size_t _MaxCount);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strncpy_s(char (&_Dest)[__size], const char * _Source, size_t _MaxCount) { return strncpy_s(_Dest,__size,_Source,_MaxCount); } }
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strncpy_s_l(char *_Dst, size_t _DstSizeInChars, const char *_Src, size_t _MaxCount, _locale_t _Locale);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strncpy_s_l(char (&_Dest)[__size], const char * _Source, size_t _MaxCount, _locale_t _Locale) { return _strncpy_s_l(_Dest,__size,_Source,_MaxCount,_Locale); } }
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) strtok_s(char *_Str,const char *_Delim,char **_Context);
+  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strtok_s_l(char *_Str,const char *_Delim,char **_Context,_locale_t _Locale);
+  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strcat_s(char *_Dst, rsize_t _SizeInBytes, const char * _Src);
+  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strcat_s(char (&_Dest)[__size], const char * _Source) { return strcat_s(_Dest,__size,_Source); } }
+
+  inline __attribute__((__always_inline__)) size_t __attribute__((__cdecl__)) strnlen_s(const char * _src, size_t _count) {
+    return _src ? strnlen(_src, _count) : 0;
+  }
+
+  __attribute__((dllimport)) errno_t __attribute__((__cdecl__)) memmove_s(void *_dest,size_t _numberOfElements,const void *_src,size_t _count);
+# 103 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 3
+}
+# 226 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 2 3
+# 49 "C:/mingw64/include/c++/15.2.0/cstring" 2 3
+# 74 "C:/mingw64/include/c++/15.2.0/cstring" 3
+extern "C++"
+{
+namespace std
+{
+
+
+  using ::memchr;
+  using ::memcmp;
+  using ::memcpy;
+  using ::memmove;
+  using ::memset;
+  using ::strcat;
+  using ::strcmp;
+  using ::strcoll;
+  using ::strcpy;
+  using ::strcspn;
+  using ::strerror;
+  using ::strlen;
+  using ::strncat;
+  using ::strncmp;
+  using ::strncpy;
+  using ::strspn;
+
+  using ::strtok;
+
+  using ::strxfrm;
+  using ::strchr;
+  using ::strpbrk;
+  using ::strrchr;
+  using ::strstr;
+
+
+  inline void*
+  memchr(void* __s, int __c, size_t __n)
+  { return __builtin_memchr(__s, __c, __n); }
+
+  inline char*
+  strchr(char* __s, int __n)
+  { return __builtin_strchr(__s, __n); }
+
+  inline char*
+  strpbrk(char* __s1, const char* __s2)
+  { return __builtin_strpbrk(__s1, __s2); }
+
+  inline char*
+  strrchr(char* __s, int __n)
+  { return __builtin_strrchr(__s, __n); }
+
+  inline char*
+  strstr(char* __s1, const char* __s2)
+  { return __builtin_strstr(__s1, __s2); }
+
+
+
+}
+}
+# 52 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp" 2
+
+
+
+
+
+
+# 57 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp"
+namespace glm
+{
+
+
+
+
+
+ template<typename genType>
+ [[nodiscard]] typename genType::value_type const * value_ptr(genType const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<1, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<2, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<3, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<4, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<1, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<2, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<3, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<4, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<1, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<2, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<3, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<4, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<1, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<2, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<3, T, Q> const& v);
+
+
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<4, T, Q> const& v);
+
+
+
+ template<typename T>
+ [[nodiscard]] vec<2, T, defaultp> make_vec2(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] vec<3, T, defaultp> make_vec3(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] vec<4, T, defaultp> make_vec4(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<2, 2, T, defaultp> make_mat2x2(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<2, 3, T, defaultp> make_mat2x3(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<2, 4, T, defaultp> make_mat2x4(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<3, 2, T, defaultp> make_mat3x2(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<3, 3, T, defaultp> make_mat3x3(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<3, 4, T, defaultp> make_mat3x4(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 2, T, defaultp> make_mat4x2(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 3, T, defaultp> make_mat4x3(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> make_mat4x4(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<2, 2, T, defaultp> make_mat2(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<3, 3, T, defaultp> make_mat3(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] mat<4, 4, T, defaultp> make_mat4(T const * const ptr);
+
+
+
+ template<typename T>
+ [[nodiscard]] qua<T, defaultp> make_quat(T const * const ptr);
+
+
+}
+
+# 1 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.inl" 1
+
+
+
+
+namespace glm
+{
+
+
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(vec<1, T, Q> const& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(vec<1, T, Q>& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(vec<2, T, Q> const& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(vec<2, T, Q>& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const * value_ptr(vec<3, T, Q> const& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(vec<3, T, Q>& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(vec<4, T, Q> const& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(vec<4, T, Q>& v)
+ {
+  return &(v.x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<2, 2, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<2, 2, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<3, 3, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<3, 3, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<4, 4, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<4, 4, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<2, 3, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<2, 3, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<3, 2, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<3, 2, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<2, 4, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<2, 4, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<4, 2, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<4, 2, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<3, 4, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(mat<3, 4, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const* value_ptr(mat<4, 3, T, Q> const& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T * value_ptr(mat<4, 3, T, Q>& m)
+ {
+  return &(m[0].x);
+ }
+
+ template<typename T, qualifier Q>
+ inline T const * value_ptr(qua<T, Q> const& q)
+ {
+  return &(q[0]);
+ }
+
+ template<typename T, qualifier Q>
+ inline T* value_ptr(qua<T, Q>& q)
+ {
+  return &(q[0]);
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<1, T, Q> const& v)
+ {
+  return v;
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<2, T, Q> const& v)
+ {
+  return vec<1, T, Q>(v);
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<3, T, Q> const& v)
+ {
+  return vec<1, T, Q>(v);
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<1, T, Q> make_vec1(vec<4, T, Q> const& v)
+ {
+  return vec<1, T, Q>(v);
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<1, T, Q> const& v)
+ {
+  return vec<2, T, Q>(v.x, static_cast<T>(0));
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<2, T, Q> const& v)
+ {
+  return v;
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<3, T, Q> const& v)
+ {
+  return vec<2, T, Q>(v);
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<2, T, Q> make_vec2(vec<4, T, Q> const& v)
+ {
+  return vec<2, T, Q>(v);
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<1, T, Q> const& v)
+ {
+  return vec<3, T, Q>(v.x, static_cast<T>(0), static_cast<T>(0));
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<2, T, Q> const& v)
+ {
+  return vec<3, T, Q>(v.x, v.y, static_cast<T>(0));
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<3, T, Q> const& v)
+ {
+  return v;
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<3, T, Q> make_vec3(vec<4, T, Q> const& v)
+ {
+  return vec<3, T, Q>(v);
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<1, T, Q> const& v)
+ {
+  return vec<4, T, Q>(v.x, static_cast<T>(0), static_cast<T>(0), static_cast<T>(1));
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<2, T, Q> const& v)
+ {
+  return vec<4, T, Q>(v.x, v.y, static_cast<T>(0), static_cast<T>(1));
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<3, T, Q> const& v)
+ {
+  return vec<4, T, Q>(v.x, v.y, v.z, static_cast<T>(1));
+ }
+
+ template <typename T, qualifier Q>
+ [[nodiscard]] vec<4, T, Q> make_vec4(vec<4, T, Q> const& v)
+ {
+  return v;
+ }
+
+ template<typename T>
+ inline vec<2, T, defaultp> make_vec2(T const *const ptr)
+ {
+  vec<2, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(vec<2, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline vec<3, T, defaultp> make_vec3(T const *const ptr)
+ {
+  vec<3, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(vec<3, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline vec<4, T, defaultp> make_vec4(T const *const ptr)
+ {
+  vec<4, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(vec<4, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<2, 2, T, defaultp> make_mat2x2(T const *const ptr)
+ {
+  mat<2, 2, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<2, 2, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<2, 3, T, defaultp> make_mat2x3(T const *const ptr)
+ {
+  mat<2, 3, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<2, 3, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<2, 4, T, defaultp> make_mat2x4(T const *const ptr)
+ {
+  mat<2, 4, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<2, 4, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<3, 2, T, defaultp> make_mat3x2(T const *const ptr)
+ {
+  mat<3, 2, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<3, 2, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<3, 3, T, defaultp> make_mat3x3(T const *const ptr)
+ {
+  mat<3, 3, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<3, 3, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<3, 4, T, defaultp> make_mat3x4(T const *const ptr)
+ {
+  mat<3, 4, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<3, 4, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 2, T, defaultp> make_mat4x2(T const *const ptr)
+ {
+  mat<4, 2, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<4, 2, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 3, T, defaultp> make_mat4x3(T const *const ptr)
+ {
+  mat<4, 3, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<4, 3, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> make_mat4x4(T const *const ptr)
+ {
+  mat<4, 4, T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(mat<4, 4, T, defaultp>));
+  return Result;
+ }
+
+ template<typename T>
+ inline mat<2, 2, T, defaultp> make_mat2(T const *const ptr)
+ {
+  return make_mat2x2(ptr);
+ }
+
+ template<typename T>
+ inline mat<3, 3, T, defaultp> make_mat3(T const *const ptr)
+ {
+  return make_mat3x3(ptr);
+ }
+
+ template<typename T>
+ inline mat<4, 4, T, defaultp> make_mat4(T const *const ptr)
+ {
+  return make_mat4x4(ptr);
+ }
+
+ template<typename T>
+ inline qua<T, defaultp> make_quat(T const *const ptr)
+ {
+  qua<T, defaultp> Result;
+  memcpy(value_ptr(Result), ptr, sizeof(qua<T, defaultp>));
+  return Result;
+ }
+
+
+}
+# 231 "C:/dev/Iris/build/_deps/glm-src/glm/gtc/type_ptr.hpp" 2
+# 9 "C:/dev/Iris/renderer/include/renderer.hpp" 2
+
 # 1 "C:/dev/Iris/renderer/include/scene.hpp" 1
        
 
@@ -88061,6 +92822,7 @@ namespace std
 
 
 
+
 # 1 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/Importer.hpp" 1
 # 45 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/Importer.hpp"
        
@@ -88096,158 +92858,7 @@ namespace std
 # 2 "C:/mingw64/lib/gcc/x86_64-w64-mingw32/15.2.0/include/stddef.h" 2 3 4
 # 56 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/types.h" 2 3
 
-# 1 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 1 3
-# 21 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 3
-extern "C" {
-# 45 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 3
-  __attribute__ ((__dllimport__)) void *__attribute__((__cdecl__)) _memccpy(void *_Dst,const void *_Src,int _Val,size_t _MaxCount);
-  void *__attribute__((__cdecl__)) memchr(const void *_Buf ,int _Val,size_t _MaxCount);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _memicmp(const void *_Buf1,const void *_Buf2,size_t _Size);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _memicmp_l(const void *_Buf1,const void *_Buf2,size_t _Size,_locale_t _Locale);
-  int __attribute__((__cdecl__)) memcmp(const void *_Buf1,const void *_Buf2,size_t _Size);
-  void * __attribute__((__cdecl__)) memcpy(void * __restrict__ _Dst,const void * __restrict__ _Src,size_t _Size) ;
-  __attribute__((dllimport)) errno_t __attribute__((__cdecl__)) memcpy_s (void *_dest,size_t _numberOfElements,const void *_src,size_t _count);
-  void * __attribute__((__cdecl__)) mempcpy (void *_Dst, const void *_Src, size_t _Size);
-  void * __attribute__((__cdecl__)) memset(void *_Dst,int _Val,size_t _Size);
 
-  void * __attribute__((__cdecl__)) memccpy(void *_Dst,const void *_Src,int _Val,size_t _Size) ;
-  int __attribute__((__cdecl__)) memicmp(const void *_Buf1,const void *_Buf2,size_t _Size) ;
-
-
-  char * __attribute__((__cdecl__)) _strset(char *_Str,int _Val) ;
-  char * __attribute__((__cdecl__)) _strset_l(char *_Str,int _Val,_locale_t _Locale) ;
-  char * __attribute__((__cdecl__)) strcpy(char * __restrict__ _Dest,const char * __restrict__ _Source);
-  char * __attribute__((__cdecl__)) strcat(char * __restrict__ _Dest,const char * __restrict__ _Source);
-  int __attribute__((__cdecl__)) strcmp(const char *_Str1,const char *_Str2);
-  size_t __attribute__((__cdecl__)) strlen(const char *_Str);
-  size_t __attribute__((__cdecl__)) strnlen(const char *_Str,size_t _MaxCount);
-  void *__attribute__((__cdecl__)) memmove(void *_Dst,const void *_Src,size_t _Size) ;
-
-
-
-
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strdup(const char *_Src);
-
-
-
-  char *__attribute__((__cdecl__)) strchr(const char *_Str,int _Val);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricmp(const char *_Str1,const char *_Str2);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strcmpi(const char *_Str1,const char *_Str2);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricmp_l(const char *_Str1,const char *_Str2,_locale_t _Locale);
-  int __attribute__((__cdecl__)) strcoll(const char *_Str1,const char *_Str2);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strcoll_l(const char *_Str1,const char *_Str2,_locale_t _Locale);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricoll(const char *_Str1,const char *_Str2);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _stricoll_l(const char *_Str1,const char *_Str2,_locale_t _Locale);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strncoll (const char *_Str1,const char *_Str2,size_t _MaxCount);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strncoll_l(const char *_Str1,const char *_Str2,size_t _MaxCount,_locale_t _Locale);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicoll (const char *_Str1,const char *_Str2,size_t _MaxCount);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicoll_l(const char *_Str1,const char *_Str2,size_t _MaxCount,_locale_t _Locale);
-  size_t __attribute__((__cdecl__)) strcspn(const char *_Str,const char *_Control);
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strerror(const char *_ErrMsg) ;
-  char *__attribute__((__cdecl__)) strerror(int) ;
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strlwr(char *_String) ;
-  char *strlwr_l(char *_String,_locale_t _Locale) ;
-  char *__attribute__((__cdecl__)) strncat(char * __restrict__ _Dest,const char * __restrict__ _Source,size_t _Count) ;
-  int __attribute__((__cdecl__)) strncmp(const char *_Str1,const char *_Str2,size_t _MaxCount);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicmp(const char *_Str1,const char *_Str2,size_t _MaxCount);
-  __attribute__ ((__dllimport__)) int __attribute__((__cdecl__)) _strnicmp_l(const char *_Str1,const char *_Str2,size_t _MaxCount,_locale_t _Locale);
-  char *strncpy(char * __restrict__ _Dest,const char * __restrict__ _Source,size_t _Count) ;
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strnset(char *_Str,int _Val,size_t _MaxCount) ;
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strnset_l(char *str,int c,size_t count,_locale_t _Locale) ;
-  char *__attribute__((__cdecl__)) strpbrk(const char *_Str,const char *_Control);
-  char *__attribute__((__cdecl__)) strrchr(const char *_Str,int _Ch);
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strrev(char *_Str);
-  size_t __attribute__((__cdecl__)) strspn(const char *_Str,const char *_Control);
-  char *__attribute__((__cdecl__)) strstr(const char *_Str,const char *_SubStr);
-  char *__attribute__((__cdecl__)) strtok(char * __restrict__ _Str,const char * __restrict__ _Delim) ;
-       
-
-  char *strtok_r(char * __restrict__ _Str, const char * __restrict__ _Delim, char ** __restrict__ __last);
-       
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strupr(char *_String) ;
-  __attribute__ ((__dllimport__)) char *_strupr_l(char *_String,_locale_t _Locale) ;
-  size_t __attribute__((__cdecl__)) strxfrm(char * __restrict__ _Dst,const char * __restrict__ _Src,size_t _MaxCount);
-  __attribute__ ((__dllimport__)) size_t __attribute__((__cdecl__)) _strxfrm_l(char * __restrict__ _Dst,const char * __restrict__ _Src,size_t _MaxCount,_locale_t _Locale);
-
-
-
-
-
-
-  char *__attribute__((__cdecl__)) strdup(const char *_Src) ;
-
-
-
-  int __attribute__((__cdecl__)) strcmpi(const char *_Str1,const char *_Str2) ;
-  int __attribute__((__cdecl__)) stricmp(const char *_Str1,const char *_Str2) ;
-  char *__attribute__((__cdecl__)) strlwr(char *_Str) ;
-  int __attribute__((__cdecl__)) strnicmp(const char *_Str1,const char *_Str,size_t _MaxCount) ;
-  int __attribute__((__cdecl__)) strncasecmp (const char *, const char *, size_t);
-  int __attribute__((__cdecl__)) strcasecmp (const char *, const char *);
-
-
-
-
-
-
-
-  char *__attribute__((__cdecl__)) strnset(char *_Str,int _Val,size_t _MaxCount) ;
-  char *__attribute__((__cdecl__)) strrev(char *_Str) ;
-  char *__attribute__((__cdecl__)) strset(char *_Str,int _Val) ;
-  char *__attribute__((__cdecl__)) strupr(char *_Str) ;
-# 222 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 3
-}
-
-
-# 1 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 1 3
-# 9 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 3
-# 1 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 1 3
-# 10 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 2 3
-# 21 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 3
-extern "C" {
-
-
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strset_s(char *_Dst,size_t _DstSize,int _Value);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strset_s(char (&_Dst)[__size], int _Value) { return _strset_s(_Dst,__size,_Value); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strerror_s(char *_Buf,size_t _SizeInBytes,const char *_ErrMsg);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strerror_s(char (&_Buf)[__size], const char * _ErrMsg) { return _strerror_s(_Buf,__size,_ErrMsg); } }
-  __attribute__((dllimport)) errno_t __attribute__((__cdecl__)) strerror_s(char *_Buf,size_t _SizeInBytes,int _ErrNum);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strerror_s(char (&_Buf)[__size], int _ErrNum) { return strerror_s(_Buf,__size,_ErrNum); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strlwr_s(char *_Str,size_t _Size);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strlwr_s(char (&_Str)[__size]) { return _strlwr_s(_Str,__size); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strlwr_s_l(char *_Str,size_t _Size,_locale_t _Locale);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strlwr_s_l(char (&_Str)[__size], _locale_t _Locale) { return _strlwr_s_l(_Str,__size,_Locale); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strnset_s(char *_Str,size_t _Size,int _Val,size_t _MaxCount);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strnset_s(char (&_Str)[__size], int _Val, size_t _MaxCount) { return _strnset_s(_Str,__size,_Val,_MaxCount); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strupr_s(char *_Str,size_t _Size);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strupr_s(char (&_Str)[__size]) { return _strupr_s(_Str,__size); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strupr_s_l(char *_Str,size_t _Size,_locale_t _Locale);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strupr_s_l(char (&_Str)[__size], _locale_t _Locale) { return _strupr_s_l(_Str,__size,_Locale); } }
-
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strncat_s(char *_Dst,size_t _DstSizeInChars,const char *_Src,size_t _MaxCount);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strncat_s(char (&_Dst)[__size], const char * _Src, size_t _MaxCount) { return strncat_s(_Dst,__size,_Src,_MaxCount); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strncat_s_l(char *_Dst,size_t _DstSizeInChars,const char *_Src,size_t _MaxCount,_locale_t _Locale);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strncat_s_l(char (&_Dst)[__size], const char * _Src, size_t _MaxCount, _locale_t _Locale) { return _strncat_s_l(_Dst,__size,_Src,_MaxCount,_Locale); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strcpy_s(char *_Dst, rsize_t _SizeInBytes, const char *_Src);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strcpy_s(char (&_Dest)[__size], const char * _Source) { return strcpy_s(_Dest,__size,_Source); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strncpy_s(char *_Dst, size_t _DstSizeInChars, const char *_Src, size_t _MaxCount);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strncpy_s(char (&_Dest)[__size], const char * _Source, size_t _MaxCount) { return strncpy_s(_Dest,__size,_Source,_MaxCount); } }
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) _strncpy_s_l(char *_Dst, size_t _DstSizeInChars, const char *_Src, size_t _MaxCount, _locale_t _Locale);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) _strncpy_s_l(char (&_Dest)[__size], const char * _Source, size_t _MaxCount, _locale_t _Locale) { return _strncpy_s_l(_Dest,__size,_Source,_MaxCount,_Locale); } }
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) strtok_s(char *_Str,const char *_Delim,char **_Context);
-  __attribute__ ((__dllimport__)) char *__attribute__((__cdecl__)) _strtok_s_l(char *_Str,const char *_Delim,char **_Context,_locale_t _Locale);
-  __attribute__ ((__dllimport__)) errno_t __attribute__((__cdecl__)) strcat_s(char *_Dst, rsize_t _SizeInBytes, const char * _Src);
-  extern "C++" { template <size_t __size> inline errno_t __attribute__((__cdecl__)) strcat_s(char (&_Dest)[__size], const char * _Source) { return strcat_s(_Dest,__size,_Source); } }
-
-  inline __attribute__((__always_inline__)) size_t __attribute__((__cdecl__)) strnlen_s(const char * _src, size_t _count) {
-    return _src ? strnlen(_src, _count) : 0;
-  }
-
-  __attribute__((dllimport)) errno_t __attribute__((__cdecl__)) memmove_s(void *_dest,size_t _numberOfElements,const void *_src,size_t _count);
-# 103 "C:/mingw64/x86_64-w64-mingw32/include/sec_api/string_s.h" 3
-}
-# 226 "C:/mingw64/x86_64-w64-mingw32/include/string.h" 2 3
-# 58 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/types.h" 2 3
 
 
 
@@ -88895,68 +93506,7 @@ typedef uint32_t ai_uint32;
 
 
 
-# 1 "C:/mingw64/include/c++/15.2.0/cstring" 1 3
-# 47 "C:/mingw64/include/c++/15.2.0/cstring" 3
-# 1 "C:/mingw64/include/c++/15.2.0/bits/version.h" 1 3
-# 48 "C:/mingw64/include/c++/15.2.0/cstring" 2 3
-# 74 "C:/mingw64/include/c++/15.2.0/cstring" 3
-extern "C++"
-{
-namespace std
-{
 
-
-  using ::memchr;
-  using ::memcmp;
-  using ::memcpy;
-  using ::memmove;
-  using ::memset;
-  using ::strcat;
-  using ::strcmp;
-  using ::strcoll;
-  using ::strcpy;
-  using ::strcspn;
-  using ::strerror;
-  using ::strlen;
-  using ::strncat;
-  using ::strncmp;
-  using ::strncpy;
-  using ::strspn;
-
-  using ::strtok;
-
-  using ::strxfrm;
-  using ::strchr;
-  using ::strpbrk;
-  using ::strrchr;
-  using ::strstr;
-
-
-  inline void*
-  memchr(void* __s, int __c, size_t __n)
-  { return __builtin_memchr(__s, __c, __n); }
-
-  inline char*
-  strchr(char* __s, int __n)
-  { return __builtin_strchr(__s, __n); }
-
-  inline char*
-  strpbrk(char* __s1, const char* __s2)
-  { return __builtin_strpbrk(__s1, __s2); }
-
-  inline char*
-  strrchr(char* __s, int __n)
-  { return __builtin_strrchr(__s, __n); }
-
-  inline char*
-  strstr(char* __s1, const char* __s2)
-  { return __builtin_strstr(__s1, __s2); }
-
-
-
-}
-}
-# 77 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/types.h" 2 3
 
 
 
@@ -102289,7 +106839,7 @@ inline bool Importer::IsExtensionSupported(const std::string &szExtension) const
 }
 
 }
-# 10 "C:/dev/Iris/renderer/include/scene.hpp" 2
+# 11 "C:/dev/Iris/renderer/include/scene.hpp" 2
 # 1 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/scene.h" 1
 # 45 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/scene.h"
        
@@ -107252,7 +111802,7 @@ struct aiScene {
 
 
 }
-# 11 "C:/dev/Iris/renderer/include/scene.hpp" 2
+# 12 "C:/dev/Iris/renderer/include/scene.hpp" 2
 # 1 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/postprocess.h" 1
 # 45 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/postprocess.h"
        
@@ -107350,7 +111900,7 @@ enum aiPostProcessSteps
 };
 # 705 "C:/dev/Iris/build/_deps/assimp-src/include/assimp/postprocess.h" 3
 }
-# 12 "C:/dev/Iris/renderer/include/scene.hpp" 2
+# 13 "C:/dev/Iris/renderer/include/scene.hpp" 2
 # 1 "C:/dev/Iris/extern/stb_image/stb_image.h" 1
 # 376 "C:/dev/Iris/extern/stb_image/stb_image.h"
 
@@ -107492,7 +112042,7 @@ extern int stbi_zlib_decode_noheader_buffer(char *obuffer, int olen, const char 
 
 
 }
-# 13 "C:/dev/Iris/renderer/include/scene.hpp" 2
+# 14 "C:/dev/Iris/renderer/include/scene.hpp" 2
 
 struct Vertex {
     glm::vec3 Position;
@@ -107519,10 +112069,28 @@ struct ShaderProgram {
     GLuint handle;
 };
 
+struct Transform {
+    glm::vec3 position{0, 0, 1};
+    glm::quat rotation{1, 0, 0, 0};
+    glm::vec3 scale{1};
+};
+
+struct Camera {
+    glm::vec3 position;
+    glm::quat rotation{1, 0, 0, 0};
+    glm::vec3 lookat{0, 0, 1};
+    float zoom{1};
+};
+
 struct Scene {
+    size_t activecamera{0};
+    std::vector<Camera> cameras;
+    std::vector<Transform> transforms;
     std::vector<Mesh> meshes;
     std::vector<Texture> textures;
     std::vector<ShaderProgram> programs;
+    Camera& load_camera(Camera cameradata);
+    Transform& load_transform(Transform transformdata);
     void load_model(std::string objpath);
     void load_texture(std::string texturepath);
     void load_program(std::string vsourcepath, std::string fsourcepath);
@@ -107532,14 +112100,14 @@ private:
 };
 
 std::string load_file(std::string filename);
-# 9 "C:/dev/Iris/renderer/include/renderer.hpp" 2
+# 11 "C:/dev/Iris/renderer/include/renderer.hpp" 2
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 GLFWwindow* create_window(int width, int height, std::string_view title);
 
 void processInput(GLFWwindow* window);
 
-void render(GLFWwindow* window, Mesh& mesh, Texture& texture, ShaderProgram& program);
+void render(Mesh& mesh, Texture& texture, ShaderProgram& program);
 void render(GLFWwindow* window, Scene& scene);
 # 2 "C:/dev/Iris/sandbox/demo.cpp" 2
 
@@ -107547,13 +112115,22 @@ void render(GLFWwindow* window, Scene& scene);
 
 
 
-GLFWwindow* window = create_window(800, 600, "Demo");
+GLFWwindow* window = create_window(800, 800, "Demo");
 Scene scene;
 
+struct Box {
+    Box(const Transform& transform): transform(scene.load_transform(transform)) {
+        scene.load_model("C:/dev/Iris/meshes/" "rectangle.obj");
+        scene.load_texture("C:/dev/Iris/textures/" "container.jpg");
+        scene.load_program("C:/dev/Iris/shaders/" "vertex.shader", "C:/dev/Iris/shaders/" "fragment.shader");
+    }
+    Transform& transform;
+};
+
 int main() {
-    scene.load_model("C:/dev/Iris/meshes/" "rectangle.obj");
-    scene.load_texture("C:/dev/Iris/textures/" "container.jpg");
-    scene.load_program("C:/dev/Iris/shaders/" "vertex.shader", "C:/dev/Iris/shaders/" "fragment.shader");
+    scene.load_camera({});
+    Box box1{{.position={2, 0, 1}}};
+    Box box2{{.position={-2, 0, 1}}};
 
     glad_glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     while (!glfwWindowShouldClose(window)) {
