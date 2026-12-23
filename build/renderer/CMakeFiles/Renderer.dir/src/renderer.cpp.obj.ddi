@@ -1,0 +1,11 @@
+{
+"rules": [
+{
+"primary-output": "renderer\\CMakeFiles\\Renderer.dir\\src\\renderer.cpp.obj",
+"requires": [
+]
+}
+],
+"version": 0,
+"revision": 0
+}

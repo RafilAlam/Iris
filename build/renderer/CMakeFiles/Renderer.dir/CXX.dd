@@ -1,0 +1,5 @@
+ninja_dyndep_version = 1.0
+build renderer/CMakeFiles/Renderer.dir/src/renderer.cpp.obj: dyndep
+
+build renderer/CMakeFiles/Renderer.dir/src/scene.cpp.obj: dyndep
+
