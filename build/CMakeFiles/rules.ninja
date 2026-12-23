@@ -22,7 +22,7 @@ rule CUSTOM_COMMAND
 #############################################
 # Rule for generating CXX dependencies.
 
-rule CXX_SCAN__Renderer_
+rule CXX_SCAN__Iris_
   depfile = $DEP_FILE
   command = C:/mingw64/bin/ccache.exe C:\mingw64\bin\c++.exe $DEFINES $INCLUDES $FLAGS -E -x c++ $in -MT $DYNDEP_INTERMEDIATE_FILE -MD -MF $DEP_FILE -fmodules-ts -fdeps-file=$DYNDEP_INTERMEDIATE_FILE -fdeps-target=$OBJ_FILE -fdeps-format=p1689r5 -o $PREPROCESSED_OUTPUT_FILE
   description = Scanning $in for CXX dependencies
@@ -31,8 +31,8 @@ rule CXX_SCAN__Renderer_
 #############################################
 # Rule to generate ninja dyndep files for CXX.
 
-rule CXX_DYNDEP__Renderer_
-  command = C:\mingw64\bin\cmake.exe -E cmake_ninja_dyndep --tdi=renderer\CMakeFiles\Renderer.dir\CXXDependInfo.json --lang=CXX --modmapfmt=gcc --dd=$out @$out.rsp
+rule CXX_DYNDEP__Iris_
+  command = C:\mingw64\bin\cmake.exe -E cmake_ninja_dyndep --tdi=renderer\CMakeFiles\Iris.dir\CXXDependInfo.json --lang=CXX --modmapfmt=gcc --dd=$out @$out.rsp
   description = Generating CXX dyndep file $out
   rspfile = $out.rsp
   rspfile_content = $in
@@ -42,7 +42,7 @@ rule CXX_DYNDEP__Renderer_
 #############################################
 # Rule for compiling CXX files.
 
-rule CXX_COMPILER__Renderer_scanned_
+rule CXX_COMPILER__Iris_scanned_
   depfile = $DEP_FILE
   deps = gcc
   command = C:/mingw64/bin/ccache.exe ${LAUNCHER}${CODE_CHECK}C:\mingw64\bin\c++.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -fmodules-ts -fmodule-mapper=$DYNDEP_MODULE_MAP_FILE -MD -fdeps-format=p1689r5 -x c++ -o $out -c $in
@@ -52,7 +52,7 @@ rule CXX_COMPILER__Renderer_scanned_
 #############################################
 # Rule for compiling CXX files.
 
-rule CXX_COMPILER__Renderer_unscanned_
+rule CXX_COMPILER__Iris_unscanned_
   depfile = $DEP_FILE
   deps = gcc
   command = C:/mingw64/bin/ccache.exe ${LAUNCHER}${CODE_CHECK}C:\mingw64\bin\c++.exe $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -o $out -c $in
@@ -62,7 +62,7 @@ rule CXX_COMPILER__Renderer_unscanned_
 #############################################
 # Rule for linking CXX static library.
 
-rule CXX_STATIC_LIBRARY_LINKER__Renderer_
+rule CXX_STATIC_LIBRARY_LINKER__Iris_
   command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:/mingw64/bin/ccache.exe C:\mingw64\bin\cmake.exe -E rm -f $TARGET_FILE && C:/mingw64/bin/ccache.exe C:\mingw64\bin\ar.exe qc $TARGET_FILE $LINK_FLAGS $in && C:/mingw64/bin/ccache.exe C:\mingw64\bin\ranlib.exe $TARGET_FILE && $POST_BUILD"
   description = Linking CXX static library $TARGET_FILE
   restat = $RESTAT

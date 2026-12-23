@@ -14,15 +14,7 @@
 	"forward-modules-from-target-dirs" : [],
 	"include-dirs" : 
 	[
-		"C:\\dev\\Iris\\sandbox\\.",
-		"C:\\dev\\Iris\\renderer\\include",
-		"C:\\dev\\Iris\\extern\\stb_image\\.",
-		"_deps\\glfw-src\\include",
-		"C:\\dev\\Iris\\extern\\glad\\.",
-		"_deps\\glm-src",
-		"_deps\\assimp-src\\code\\..\\include",
-		"_deps\\assimp-build\\code\\..\\include",
-		"C:\\dev\\Iris\\extern\\imgui\\."
+		"C:\\dev\\Iris\\sandbox\\."
 	],
 	"language" : "CXX",
 	"linked-target-dirs" : [],

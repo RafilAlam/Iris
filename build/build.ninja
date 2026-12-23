@@ -64,64 +64,64 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 # =============================================================================
 
 # =============================================================================
-# Object build statements for STATIC_LIBRARY target Renderer
+# Object build statements for STATIC_LIBRARY target Iris
 
 
 #############################################
-# Order-only phony target for Renderer
+# Order-only phony target for Iris
 
-build cmake_object_order_depends_target_Renderer: phony || cmake_object_order_depends_target_assimp cmake_object_order_depends_target_glad cmake_object_order_depends_target_glfw cmake_object_order_depends_target_glm cmake_object_order_depends_target_imgui cmake_object_order_depends_target_stb_image cmake_object_order_depends_target_zlibstatic
+build cmake_object_order_depends_target_Iris: phony || cmake_object_order_depends_target_assimp cmake_object_order_depends_target_glad cmake_object_order_depends_target_glfw cmake_object_order_depends_target_glm cmake_object_order_depends_target_imgui cmake_object_order_depends_target_stb_image cmake_object_order_depends_target_zlibstatic
 
-build renderer/CMakeFiles/Renderer.dir/src/renderer.cpp.obj.ddi: CXX_SCAN__Renderer_ C$:/dev/Iris/renderer/src/renderer.cpp || cmake_object_order_depends_target_Renderer
-  DEP_FILE = renderer\CMakeFiles\Renderer.dir\src\renderer.cpp.obj.ddi.d
-  DYNDEP_INTERMEDIATE_FILE = renderer\CMakeFiles\Renderer.dir\src\renderer.cpp.obj.ddi
+build renderer/CMakeFiles/Iris.dir/src/renderer.cpp.obj.ddi: CXX_SCAN__Iris_ C$:/dev/Iris/renderer/src/renderer.cpp || cmake_object_order_depends_target_Iris
+  DEP_FILE = renderer\CMakeFiles\Iris.dir\src\renderer.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = renderer\CMakeFiles\Iris.dir\src\renderer.cpp.obj.ddi
   FLAGS = -std=c++20
   INCLUDES = -IC:/dev/Iris/renderer/include -IC:/dev/Iris/extern/stb_image/. -IC:/dev/Iris/build/_deps/glfw-src/include -IC:/dev/Iris/extern/glad/. -IC:/dev/Iris/build/_deps/glm-src -IC:/dev/Iris/build/_deps/assimp-src/code/../include -IC:/dev/Iris/build/_deps/assimp-build/code/../include -IC:/dev/Iris/extern/imgui/.
-  OBJ_FILE = renderer\CMakeFiles\Renderer.dir\src\renderer.cpp.obj
-  PREPROCESSED_OUTPUT_FILE = renderer\CMakeFiles\Renderer.dir\src\renderer.cpp.obj.ddi.i
+  OBJ_FILE = renderer\CMakeFiles\Iris.dir\src\renderer.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = renderer\CMakeFiles\Iris.dir\src\renderer.cpp.obj.ddi.i
 
-build renderer/CMakeFiles/Renderer.dir/src/renderer.cpp.obj: CXX_COMPILER__Renderer_scanned_ C$:/dev/Iris/renderer/src/renderer.cpp | renderer/CMakeFiles/Renderer.dir/src/renderer.cpp.obj.modmap || cmake_object_order_depends_target_Renderer renderer/CMakeFiles/Renderer.dir/CXX.dd
-  DEP_FILE = renderer\CMakeFiles\Renderer.dir\src\renderer.cpp.obj.d
-  DYNDEP_MODULE_MAP_FILE = renderer\CMakeFiles\Renderer.dir\src\renderer.cpp.obj.modmap
+build renderer/CMakeFiles/Iris.dir/src/renderer.cpp.obj: CXX_COMPILER__Iris_scanned_ C$:/dev/Iris/renderer/src/renderer.cpp | renderer/CMakeFiles/Iris.dir/src/renderer.cpp.obj.modmap || cmake_object_order_depends_target_Iris renderer/CMakeFiles/Iris.dir/CXX.dd
+  DEP_FILE = renderer\CMakeFiles\Iris.dir\src\renderer.cpp.obj.d
+  DYNDEP_MODULE_MAP_FILE = renderer\CMakeFiles\Iris.dir\src\renderer.cpp.obj.modmap
   FLAGS = -std=c++20
   INCLUDES = -IC:/dev/Iris/renderer/include -IC:/dev/Iris/extern/stb_image/. -IC:/dev/Iris/build/_deps/glfw-src/include -IC:/dev/Iris/extern/glad/. -IC:/dev/Iris/build/_deps/glm-src -IC:/dev/Iris/build/_deps/assimp-src/code/../include -IC:/dev/Iris/build/_deps/assimp-build/code/../include -IC:/dev/Iris/extern/imgui/.
-  OBJECT_DIR = renderer\CMakeFiles\Renderer.dir
-  OBJECT_FILE_DIR = renderer\CMakeFiles\Renderer.dir\src
-  dyndep = renderer/CMakeFiles/Renderer.dir/CXX.dd
+  OBJECT_DIR = renderer\CMakeFiles\Iris.dir
+  OBJECT_FILE_DIR = renderer\CMakeFiles\Iris.dir\src
+  dyndep = renderer/CMakeFiles/Iris.dir/CXX.dd
 
-build renderer/CMakeFiles/Renderer.dir/src/scene.cpp.obj.ddi: CXX_SCAN__Renderer_ C$:/dev/Iris/renderer/src/scene.cpp || cmake_object_order_depends_target_Renderer
-  DEP_FILE = renderer\CMakeFiles\Renderer.dir\src\scene.cpp.obj.ddi.d
-  DYNDEP_INTERMEDIATE_FILE = renderer\CMakeFiles\Renderer.dir\src\scene.cpp.obj.ddi
+build renderer/CMakeFiles/Iris.dir/src/scene.cpp.obj.ddi: CXX_SCAN__Iris_ C$:/dev/Iris/renderer/src/scene.cpp || cmake_object_order_depends_target_Iris
+  DEP_FILE = renderer\CMakeFiles\Iris.dir\src\scene.cpp.obj.ddi.d
+  DYNDEP_INTERMEDIATE_FILE = renderer\CMakeFiles\Iris.dir\src\scene.cpp.obj.ddi
   FLAGS = -std=c++20
   INCLUDES = -IC:/dev/Iris/renderer/include -IC:/dev/Iris/extern/stb_image/. -IC:/dev/Iris/build/_deps/glfw-src/include -IC:/dev/Iris/extern/glad/. -IC:/dev/Iris/build/_deps/glm-src -IC:/dev/Iris/build/_deps/assimp-src/code/../include -IC:/dev/Iris/build/_deps/assimp-build/code/../include -IC:/dev/Iris/extern/imgui/.
-  OBJ_FILE = renderer\CMakeFiles\Renderer.dir\src\scene.cpp.obj
-  PREPROCESSED_OUTPUT_FILE = renderer\CMakeFiles\Renderer.dir\src\scene.cpp.obj.ddi.i
+  OBJ_FILE = renderer\CMakeFiles\Iris.dir\src\scene.cpp.obj
+  PREPROCESSED_OUTPUT_FILE = renderer\CMakeFiles\Iris.dir\src\scene.cpp.obj.ddi.i
 
-build renderer/CMakeFiles/Renderer.dir/src/scene.cpp.obj: CXX_COMPILER__Renderer_scanned_ C$:/dev/Iris/renderer/src/scene.cpp | renderer/CMakeFiles/Renderer.dir/src/scene.cpp.obj.modmap || cmake_object_order_depends_target_Renderer renderer/CMakeFiles/Renderer.dir/CXX.dd
-  DEP_FILE = renderer\CMakeFiles\Renderer.dir\src\scene.cpp.obj.d
-  DYNDEP_MODULE_MAP_FILE = renderer\CMakeFiles\Renderer.dir\src\scene.cpp.obj.modmap
+build renderer/CMakeFiles/Iris.dir/src/scene.cpp.obj: CXX_COMPILER__Iris_scanned_ C$:/dev/Iris/renderer/src/scene.cpp | renderer/CMakeFiles/Iris.dir/src/scene.cpp.obj.modmap || cmake_object_order_depends_target_Iris renderer/CMakeFiles/Iris.dir/CXX.dd
+  DEP_FILE = renderer\CMakeFiles\Iris.dir\src\scene.cpp.obj.d
+  DYNDEP_MODULE_MAP_FILE = renderer\CMakeFiles\Iris.dir\src\scene.cpp.obj.modmap
   FLAGS = -std=c++20
   INCLUDES = -IC:/dev/Iris/renderer/include -IC:/dev/Iris/extern/stb_image/. -IC:/dev/Iris/build/_deps/glfw-src/include -IC:/dev/Iris/extern/glad/. -IC:/dev/Iris/build/_deps/glm-src -IC:/dev/Iris/build/_deps/assimp-src/code/../include -IC:/dev/Iris/build/_deps/assimp-build/code/../include -IC:/dev/Iris/extern/imgui/.
-  OBJECT_DIR = renderer\CMakeFiles\Renderer.dir
-  OBJECT_FILE_DIR = renderer\CMakeFiles\Renderer.dir\src
-  dyndep = renderer/CMakeFiles/Renderer.dir/CXX.dd
+  OBJECT_DIR = renderer\CMakeFiles\Iris.dir
+  OBJECT_FILE_DIR = renderer\CMakeFiles\Iris.dir\src
+  dyndep = renderer/CMakeFiles/Iris.dir/CXX.dd
 
-build renderer/CMakeFiles/Renderer.dir/CXX.dd | renderer/CMakeFiles/Renderer.dir/CXXModules.json renderer/CMakeFiles/Renderer.dir/src/renderer.cpp.obj.modmap renderer/CMakeFiles/Renderer.dir/src/scene.cpp.obj.modmap: CXX_DYNDEP__Renderer_ renderer/CMakeFiles/Renderer.dir/src/renderer.cpp.obj.ddi renderer/CMakeFiles/Renderer.dir/src/scene.cpp.obj.ddi | C$:/dev/Iris/build/renderer/CMakeFiles/Renderer.dir/CXXDependInfo.json
+build renderer/CMakeFiles/Iris.dir/CXX.dd | renderer/CMakeFiles/Iris.dir/CXXModules.json renderer/CMakeFiles/Iris.dir/src/renderer.cpp.obj.modmap renderer/CMakeFiles/Iris.dir/src/scene.cpp.obj.modmap: CXX_DYNDEP__Iris_ renderer/CMakeFiles/Iris.dir/src/renderer.cpp.obj.ddi renderer/CMakeFiles/Iris.dir/src/scene.cpp.obj.ddi | C$:/dev/Iris/build/renderer/CMakeFiles/Iris.dir/CXXDependInfo.json
 
 
 # =============================================================================
-# Link build statements for STATIC_LIBRARY target Renderer
+# Link build statements for STATIC_LIBRARY target Iris
 
 
 #############################################
-# Link the static library renderer\libRenderer.a
+# Link the static library renderer\libIris.a
 
-build renderer/libRenderer.a: CXX_STATIC_LIBRARY_LINKER__Renderer_ renderer/CMakeFiles/Renderer.dir/src/renderer.cpp.obj renderer/CMakeFiles/Renderer.dir/src/scene.cpp.obj || _deps/assimp-build/contrib/zlib/libzlibstatic.a _deps/assimp-build/lib/libassimp.a _deps/glfw-build/src/libglfw3.a _deps/glm-build/glm/libglm.a extern/glad/libglad.a extern/imgui/libimgui.a extern/stb_image/libstb_image.a
-  OBJECT_DIR = renderer\CMakeFiles\Renderer.dir
+build renderer/libIris.a: CXX_STATIC_LIBRARY_LINKER__Iris_ renderer/CMakeFiles/Iris.dir/src/renderer.cpp.obj renderer/CMakeFiles/Iris.dir/src/scene.cpp.obj || _deps/assimp-build/contrib/zlib/libzlibstatic.a _deps/assimp-build/lib/libassimp.a _deps/glfw-build/src/libglfw3.a _deps/glm-build/glm/libglm.a extern/glad/libglad.a extern/imgui/libimgui.a extern/stb_image/libstb_image.a
+  OBJECT_DIR = renderer\CMakeFiles\Iris.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
-  TARGET_FILE = renderer\libRenderer.a
-  TARGET_PDB = Renderer.a.dbg
+  TARGET_FILE = renderer\libIris.a
+  TARGET_PDB = Iris.a.dbg
 
 
 #############################################
@@ -2820,13 +2820,13 @@ build extern/imgui/rebuild_cache: phony extern/imgui/CMakeFiles/rebuild_cache.ut
 #############################################
 # Order-only phony target for Demo
 
-build cmake_object_order_depends_target_Demo: phony || cmake_object_order_depends_target_Renderer cmake_object_order_depends_target_assimp cmake_object_order_depends_target_glad cmake_object_order_depends_target_glfw cmake_object_order_depends_target_glm cmake_object_order_depends_target_imgui cmake_object_order_depends_target_stb_image cmake_object_order_depends_target_zlibstatic
+build cmake_object_order_depends_target_Demo: phony || .
 
 build sandbox/CMakeFiles/Demo.dir/demo.cpp.obj.ddi: CXX_SCAN__Demo_ C$:/dev/Iris/sandbox/demo.cpp || cmake_object_order_depends_target_Demo
   DEP_FILE = sandbox\CMakeFiles\Demo.dir\demo.cpp.obj.ddi.d
   DYNDEP_INTERMEDIATE_FILE = sandbox\CMakeFiles\Demo.dir\demo.cpp.obj.ddi
   FLAGS = -std=c++20
-  INCLUDES = -IC:/dev/Iris/sandbox/. -IC:/dev/Iris/renderer/include -IC:/dev/Iris/extern/stb_image/. -IC:/dev/Iris/build/_deps/glfw-src/include -IC:/dev/Iris/extern/glad/. -IC:/dev/Iris/build/_deps/glm-src -IC:/dev/Iris/build/_deps/assimp-src/code/../include -IC:/dev/Iris/build/_deps/assimp-build/code/../include -IC:/dev/Iris/extern/imgui/.
+  INCLUDES = -IC:/dev/Iris/sandbox/.
   OBJ_FILE = sandbox\CMakeFiles\Demo.dir\demo.cpp.obj
   PREPROCESSED_OUTPUT_FILE = sandbox\CMakeFiles\Demo.dir\demo.cpp.obj.ddi.i
 
@@ -2834,7 +2834,7 @@ build sandbox/CMakeFiles/Demo.dir/demo.cpp.obj: CXX_COMPILER__Demo_scanned_ C$:/
   DEP_FILE = sandbox\CMakeFiles\Demo.dir\demo.cpp.obj.d
   DYNDEP_MODULE_MAP_FILE = sandbox\CMakeFiles\Demo.dir\demo.cpp.obj.modmap
   FLAGS = -std=c++20
-  INCLUDES = -IC:/dev/Iris/sandbox/. -IC:/dev/Iris/renderer/include -IC:/dev/Iris/extern/stb_image/. -IC:/dev/Iris/build/_deps/glfw-src/include -IC:/dev/Iris/extern/glad/. -IC:/dev/Iris/build/_deps/glm-src -IC:/dev/Iris/build/_deps/assimp-src/code/../include -IC:/dev/Iris/build/_deps/assimp-build/code/../include -IC:/dev/Iris/extern/imgui/.
+  INCLUDES = -IC:/dev/Iris/sandbox/.
   OBJECT_DIR = sandbox\CMakeFiles\Demo.dir
   OBJECT_FILE_DIR = sandbox\CMakeFiles\Demo.dir
   dyndep = sandbox/CMakeFiles/Demo.dir/CXX.dd
@@ -2849,9 +2849,9 @@ build sandbox/CMakeFiles/Demo.dir/CXX.dd | sandbox/CMakeFiles/Demo.dir/CXXModule
 #############################################
 # Link the executable sandbox\Demo.exe
 
-build sandbox/Demo.exe: CXX_EXECUTABLE_LINKER__Demo_ sandbox/CMakeFiles/Demo.dir/demo.cpp.obj | renderer/libRenderer.a extern/stb_image/libstb_image.a extern/glad/libglad.a _deps/glm-build/glm/libglm.a _deps/assimp-build/lib/libassimp.a _deps/assimp-build/contrib/zlib/libzlibstatic.a extern/imgui/libimgui.a _deps/glfw-build/src/libglfw3.a || _deps/assimp-build/contrib/zlib/libzlibstatic.a _deps/assimp-build/lib/libassimp.a _deps/glfw-build/src/libglfw3.a _deps/glm-build/glm/libglm.a extern/glad/libglad.a extern/imgui/libimgui.a extern/stb_image/libstb_image.a renderer/libRenderer.a
+build sandbox/Demo.exe: CXX_EXECUTABLE_LINKER__Demo_ sandbox/CMakeFiles/Demo.dir/demo.cpp.obj
   LINK_FLAGS = -static -static-libgcc -static-libstdc++
-  LINK_LIBRARIES = renderer/libRenderer.a  -lopengl32  extern/stb_image/libstb_image.a  extern/glad/libglad.a  _deps/glm-build/glm/libglm.a  _deps/assimp-build/lib/libassimp.a  _deps/assimp-build/contrib/zlib/libzlibstatic.a  -static-libgcc  -static-libstdc++  -Wl,-Bstatic  -lstdc++  -lwinpthread  extern/imgui/libimgui.a  _deps/glfw-build/src/libglfw3.a  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  LINK_LIBRARIES = -lRenderer  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = sandbox\CMakeFiles\Demo.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
@@ -2889,7 +2889,7 @@ build Demo: phony sandbox/Demo.exe
 
 build Demo.exe: phony sandbox/Demo.exe
 
-build Renderer: phony renderer/libRenderer.a
+build Iris: phony renderer/libIris.a
 
 build assimp: phony _deps/assimp-build/lib/libassimp.a
 
@@ -2901,7 +2901,7 @@ build glm: phony _deps/glm-build/glm/libglm.a
 
 build imgui: phony extern/imgui/libimgui.a
 
-build libRenderer.a: phony renderer/libRenderer.a
+build libIris.a: phony renderer/libIris.a
 
 build libassimp.a: phony _deps/assimp-build/lib/libassimp.a
 
@@ -3113,7 +3113,7 @@ build extern/stb_image/all: phony extern/stb_image/libstb_image.a
 #############################################
 # Folder: C:/dev/Iris/build/renderer
 
-build renderer/all: phony renderer/libRenderer.a
+build renderer/all: phony renderer/libIris.a
 
 # =============================================================================
 
