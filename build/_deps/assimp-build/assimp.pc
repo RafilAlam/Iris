@@ -1,9 +1,0 @@
-libdir=C:/Program Files (x86)/Iris/lib
-includedir=C:/Program Files (x86)/Iris/include
-
-Name: Iris
-Description: Import various well-known 3D model formats in an uniform manner.
-Version: 6.0.5
-Libs: -L${libdir} -lassimp
-Libs.private:  
-Cflags: -I${includedir}
