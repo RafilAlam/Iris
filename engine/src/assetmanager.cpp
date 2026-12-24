@@ -1,4 +1,17 @@
-#include <scene.hpp>
+#include <assetmanager.hpp>
+
+std::string load_file(std::string filename) {
+    std::ifstream file(filename);
+    if (!file.is_open()) {
+        std::cout << "ERROR::SHADER::FILE_NOT_FOUND: " << filename << "\n";
+        return "";
+    }
+
+    std::stringstream buffer;
+    buffer << file.rdbuf();
+    
+    return buffer.str();
+}
 
 Mesh::Mesh(const std::vector<Vertex> vertices, const std::vector<GLuint> indices) {
     for (auto& vertex : vertices)
@@ -85,95 +98,10 @@ ShaderProgram::ShaderProgram(std::string vsourcepath, std::string fsourcepath) {
     glDeleteShader(fragmentshader);
 }
 
-void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
-    glViewport(0, 0, width, height);
+Texture& AssetManager::load_texture(std::string path) {
+    return textures.emplace_back(path);
 }
 
-std::string load_file(std::string filename) {
-    std::ifstream file(filename);
-    if (!file.is_open()) {
-        std::cout << "ERROR::SHADER::FILE_NOT_FOUND: " << filename << "\n";
-        return "";
-    }
-
-    std::stringstream buffer;
-    buffer << file.rdbuf();
-    
-    return buffer.str();
-}
-
-void Scene::process_node(aiNode* node, const aiScene* scene) {
-    for (size_t i=0; i<node->mNumMeshes; ++i) {
-        aiMesh* mesh = scene->mMeshes[node->mMeshes[i]];
-        meshes.push_back(process_mesh(mesh, scene));
-    }
-    for (size_t i=0; i<node->mNumChildren; ++i) {
-        process_node(node->mChildren[i], scene);
-    }
-}
-
-Mesh Scene::process_mesh(aiMesh* mesh, const aiScene* scene) {
-    std::vector<Vertex> vertices;
-    std::vector<unsigned int> indices;
-    
-    for (size_t i=0; i<mesh->mNumVertices; ++i) {
-        Vertex vertex{
-            {
-                mesh->mVertices[i].x,
-                mesh->mVertices[i].y,
-                mesh->mVertices[i].z
-            },
-            {
-                mesh->mNormals[i].x,
-                mesh->mNormals[i].y,
-                mesh->mNormals[i].z
-            }
-        };
-        if (mesh->mTextureCoords[0]) {
-            vertex.TexCoords = {
-                mesh->mTextureCoords[0][i].x,
-                mesh->mTextureCoords[0][i].y
-            };
-        } else {
-            vertex.TexCoords = glm::vec2(0.0f, 0.0f);
-        }
-        vertices.push_back(vertex);
-    }
-
-    for (size_t i=0; i<mesh->mNumFaces; ++i) {
-        aiFace face = mesh->mFaces[i];
-        for (size_t j=0; j<face.mNumIndices; ++j)
-            indices.push_back(face.mIndices[j]);
-    }
-
-    return Mesh(vertices, indices);
-}
-
-void Scene::load_model(std::string objpath) {
-    Assimp::Importer import;
-    const aiScene *scene = import.ReadFile(objpath, aiProcess_Triangulate | aiProcess_FlipUVs);	
-	
-    if(!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode) 
-    {
-        std::cout << "ERROR::ASSIMP::" << import.GetErrorString() << '\n';
-        return;
-    }
-
-    process_node(scene->mRootNode, scene);
-}
-
-void Scene::load_texture(std::string texturepath) {
-    textures.emplace_back(texturepath);
-}
-
-void Scene::load_program(std::string vsourcepath, std::string fsourcepath) {
+void AssetManager::load_program(std::string vsourcepath, std::string fsourcepath) {
     programs.emplace_back(vsourcepath, fsourcepath);
-}
-
-Camera& Scene::load_camera(Camera cameradata) {
-    return cameras.emplace_back(std::move(cameradata));
-}
-
-Transform& Scene::load_transform(Transform transformdata) {
-    return transforms.emplace_back(std::move(transformdata));
 }

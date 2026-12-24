@@ -3,14 +3,18 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <unordered_map>
+#include <filesystem>
 #include <glad.h>
 #include <glfw/glfw3.h>
 #include <glm/glm.hpp>
 #include <glm/gtc/quaternion.hpp>
-#include <assimp/Importer.hpp>
-#include <assimp/scene.h>
-#include <assimp/postprocess.h>
 #include <stb_image.h>
+
+// TODO: use filesystem to load all assets then let user initialise entities with asset names
+namespace fs = std::filesystem;
+
+std::string load_file(std::string filename);
 
 struct Vertex {
     glm::vec3 Position;
@@ -28,8 +32,9 @@ struct Mesh {
 };
 
 struct Texture {
+    Texture() = default;
     Texture(std::string filepath);
-    GLuint handle;
+    GLuint handle{0};
 };
 
 struct ShaderProgram {
@@ -37,34 +42,13 @@ struct ShaderProgram {
     GLuint handle;
 };
 
-struct Transform {
-    glm::vec3 position{0, 0, 1};
-    glm::quat rotation{1, 0, 0, 0};
-    glm::vec3 scale{1};
-};
-
-struct Camera {
-    glm::vec3 position;
-    glm::quat rotation{1, 0, 0, 0};
-    glm::vec3 lookat{0, 0, 1};
-    float zoom{1};
-};
-
-struct Scene {
-    size_t activecamera{0};
-    std::vector<Camera> cameras;
-    std::vector<Transform> transforms;
+struct AssetManager {
     std::vector<Mesh> meshes;
     std::vector<Texture> textures;
     std::vector<ShaderProgram> programs;
-    Camera& load_camera(Camera cameradata);
-    Transform& load_transform(Transform transformdata);
-    void load_model(std::string objpath);
-    void load_texture(std::string texturepath);
+    std::unordered_map<std::string, Mesh&> meshindex;
+    std::unordered_map<std::string, Texture&> textureindex;
+public:
+    Texture& load_texture(std::string texturepath);
     void load_program(std::string vsourcepath, std::string fsourcepath);
-private:
-    void process_node(aiNode* node, const aiScene* scene);
-    Mesh process_mesh(aiMesh* mesh, const aiScene* scene);
 };
-
-std::string load_file(std::string filename);

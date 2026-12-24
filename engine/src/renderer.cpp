@@ -24,28 +24,32 @@ GLFWwindow* create_window(int width, int height, std::string_view title) {
     return window;
 }
 
-void processInput(GLFWwindow* window) {
+Renderer::Renderer(const ShaderProgram& shaderprogram): shaderprogram(shaderprogram) {}
+
+void Renderer::processInput(GLFWwindow* window) {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
         glfwSetWindowShouldClose(window, true);
 }
 
-void render(Transform& transform, glm::mat4 cameramat, Mesh& mesh, Texture& texture, ShaderProgram& program) {
-    glUseProgram(program.handle);
+void Renderer::render(glm::mat4 cameramat, RenderableObject& object) {
+    glUseProgram(shaderprogram.handle);
     
     glm::mat4 modelmat = glm::mat4(1.0f);
-    modelmat = glm::translate(modelmat, transform.position);
-    modelmat *= glm::mat4_cast(transform.rotation);
-    modelmat = glm::scale(modelmat, transform.scale);
+    modelmat = glm::translate(modelmat, object.transform.position);
+    modelmat *= glm::mat4_cast(object.transform.rotation);
+    modelmat = glm::scale(modelmat, object.transform.scale);
 
-    GLuint transformLoc = glGetUniformLocation(program.handle, "transform");
+    GLuint transformLoc = glGetUniformLocation(shaderprogram.handle, "transform");
     glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(cameramat * modelmat));
 
-    glBindTexture(GL_TEXTURE_2D, texture.handle);
-    glBindVertexArray(mesh.VAO);
-    glDrawElements(GL_TRIANGLES, mesh.numIndices, GL_UNSIGNED_INT, 0);
+    for (auto& mesh : object.meshes) {
+        glBindTexture(GL_TEXTURE_2D, object.texture.handle);
+        glBindVertexArray(mesh.VAO);
+        glDrawElements(GL_TRIANGLES, mesh.numIndices, GL_UNSIGNED_INT, 0);
+    }
 }
 
-void render(GLFWwindow* window, Scene& scene) {
+void Renderer::render(GLFWwindow* window, Scene& scene) {
     glClear(GL_COLOR_BUFFER_BIT);
 
     Camera& camera = scene.cameras[scene.activecamera];
@@ -55,8 +59,9 @@ void render(GLFWwindow* window, Scene& scene) {
     glm::mat4 projectionmat = glm::orthoLH(-viewboundary, viewboundary, -viewboundary, viewboundary, 0.1f, 100.0f);
     glm::mat4 cameramat = projectionmat * viewmat;
 
-    for (size_t i=0; i<scene.meshes.size(); ++i) {
-        render(scene.transforms[i], cameramat, scene.meshes[i], scene.textures[i], scene.programs[i]);
+    for (auto& object : scene.renderableobjects) {
+        render(cameramat, object);
+        //std::cout << "Rendered Object!\n";
     }
 
     glfwPollEvents();

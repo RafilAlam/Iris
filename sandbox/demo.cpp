@@ -1,28 +1,24 @@
 #include <renderer.hpp>
-
-#define SHADER_DIR "C:/dev/Iris/shaders/"
-#define TEXTURE_DIR "C:/dev/Iris/textures/"
-#define MESH_DIR "C:/dev/Iris/meshes/"
+#include <objects.hpp>
 
 GLFWwindow* window = create_window(800, 800, "Demo");
+ShaderProgram shaderprogram(ASSET_DIR "shaders/base.vertex", ASSET_DIR "shaders/base.fragment");
+Renderer renderer(shaderprogram);
 Scene scene;
 
 struct Box {
-    Box(const Transform& transform): transform(scene.load_transform(transform)) {
-        scene.load_model(MESH_DIR "rectangle.obj");
-        scene.load_texture(TEXTURE_DIR "container.jpg");
-        scene.load_program(SHADER_DIR "vertex.shader", SHADER_DIR "fragment.shader");
+    Box(Scene& scene) {
+        std::vector<RenderableObject*> box = scene.load_obj(ASSET_DIR "meshes/rectangle.obj");
+        box[0]->texture = scene.assetmanager.load_texture(ASSET_DIR "textures/container.jpg");
     }
-    Transform& transform;
 };
 
 int main() {
-    scene.load_camera({});
-    Box box1{{.position={2, 0, 1}}};
-    Box box2{{.position={-2, 0, 1}}};
+    scene.add_camera({});
+    Box box(scene);
 
     glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
     while (!glfwWindowShouldClose(window)) {
-        render(window, scene);
+        renderer.render(window, scene);
     }
 }
